@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- CI: the screenshot gallery is captured by a read-only job; a separate job publishes it on pushes to main.
+
 ### Changed
 
 - Pages site and README: submit wording now says you submit by default and describes the opt-in Full auto submit setting; added a platform support table, install steps for Web Store users (run-from-source is collapsed), the tracker tools, and wrapped command blocks on phones. The popup tagline no longer lists Workday as fully supported, the feature tour script matches the submit setting, and `promo/spots.json` lists the newer features and the tour video.
