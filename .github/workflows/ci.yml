@@ -121,7 +121,7 @@ jobs:
           git add -A -- screenshots
           git add -A -- ':(glob)docs/diagrams/*.svg' 2>/dev/null || true
           git diff --cached --binary --no-renames > "$RUNNER_TEMP/gallery.patch"
-      - uses: actions/upload-artifact@v7.0.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
           name: gallery-patch
@@ -141,7 +141,7 @@ jobs:
     steps:
       # Credentials stay: the publish script pushes its branch. This job runs
       # only the merged publish scripts, never a build.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: gallery-patch
@@ -149,11 +149,17 @@ jobs:
       - name: Apply regenerated gallery
         run: |
           patch="$RUNNER_TEMP/gallery/gallery.patch"
-          if grep -qE '^(new file mode|new mode) 120000' "$patch"; then
-            echo "::error::the patch adds a symlink"; exit 1
+          git apply --index --allow-empty --include='screenshots/*' --include='docs/diagrams/*.svg' "$patch"
+          # Check what git actually staged, not the patch text. Renames are split,
+          # so a source path outside the list shows up as a deletion.
+          outside=$(git diff --cached --no-renames --name-only -- . ':(exclude,glob)screenshots/**' ':(exclude,glob)docs/diagrams/*.svg')
+          if [ -n "$outside" ]; then
+            echo "::error::the patch changes paths outside the list: $outside"; exit 1
           fi
-          # Unstaged on purpose: the publish script stages and commits.
-          git apply --allow-empty --include='screenshots/*' --include='docs/diagrams/*.svg' "$patch"
+          # Only regular files and deletions: no symlinks or submodules.
+          if git diff --cached --no-renames --raw | awk '$2 !~ /^(100644|100755|000000)$/' | grep -q .; then
+            echo "::error::the patch adds something other than a regular file"; exit 1
+          fi
       - name: Publish screenshot gallery PR
         env:
           GH_TOKEN: ${{ github.token }}
