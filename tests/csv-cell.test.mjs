@@ -76,3 +76,39 @@ test('buildTrackerCsv neutralises formula-looking cells', () => {
   const row = buildTrackerCsv([{ ...SAMPLE, company: '=HYPERLINK("x")' }]).split('\n')[1];
   assert.ok(row.startsWith(`"'=HYPERLINK(""x"")"`));
 });
+
+test('csvCell newline then formula marker is neutralized', () => {
+  const result = csvCell('\n=SUM(A1)');
+  assert.strictEqual(result, '"\'\n=SUM(A1)"');
+});
+
+test('csvCell carriage return then formula marker is neutralized', () => {
+  const result = csvCell('\r=1+1');
+  assert.strictEqual(result, '"\'\r=1+1"');
+});
+
+test('buildTrackerCsv multiline text with comma and quote is properly quoted', () => {
+  const multiline = 'Line 1\nLine 2, with comma\nLine 3 "quoted"';
+  const csv = buildTrackerCsv([{ ...SAMPLE, description: multiline }]);
+  // The notes cell is the 14th field (index 13). Find it by counting commas from the end.
+  // Since embedded newlines and commas are inside quotes, we can parse by finding
+  // the 13th comma from the start (after header + newline)
+  const header = 'Company,Role Title,Status,Date,Employment Type,Remote,Location,Pay Min,Pay Max,Salary Range,Scorecard,Verdict,URL,Notes';
+  const rest = csv.slice(header.length + 1); // skip header + newline
+  // Parse CSV properly - find the last quoted field (notes)
+  let inQuotes = false;
+  let lastCommaIdx = -1;
+  for (let i = 0; i < rest.length; i++) {
+    const ch = rest[i];
+    if (ch === '"') {
+      inQuotes = !inQuotes;
+    } else if (ch === ',' && !inQuotes) {
+      lastCommaIdx = i;
+    }
+  }
+  const notesCell = rest.slice(lastCommaIdx + 1);
+  assert.ok(notesCell.startsWith('"') && notesCell.endsWith('"'), 'Notes cell should be quoted: ' + notesCell);
+  assert.ok(notesCell.includes('""'), 'Embedded quotes should be escaped');
+  assert.ok(notesCell.includes('\n'), 'Newlines should be preserved');
+  assert.ok(notesCell.includes(','), 'Commas should be preserved inside quotes');
+});
