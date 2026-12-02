@@ -49,6 +49,7 @@ test('normalizePayOnBlur returns "0" for negative or junk', () => {
   assert.equal(normalizePayOnBlur('-'), '0');
   assert.equal(normalizePayOnBlur('NaN'), '0');
   assert.equal(normalizePayOnBlur('Infinity'), '0');
+  assert.equal(normalizePayOnBlur('-Infinity'), '0');
 });
 
 test('normalizePayOnBlur rounds decimals and trims whitespace', () => {
