@@ -32,12 +32,12 @@ function syncPayInputs(card, changedField, eventType) {
   } else if (changedField === maxRange) {
     maxNumber.value = String(Number(maxRange.value));
   } else if (changedField === minNumber) {
-    // User typed in number box; normalize and mirror to slider.
-    minNumber.value = normalizePayOnBlur(minNumber.value);
-    minRange.value = minNumber.value;
+    // User typed in number box; normalize on change, mirror to slider always.
+    if (eventType === 'change') minNumber.value = normalizePayOnBlur(minNumber.value);
+    minRange.value = minNumber.value === '' ? '0' : String(payToSlider(minNumber.value));
   } else if (changedField === maxNumber) {
-    maxNumber.value = normalizePayOnBlur(maxNumber.value);
-    maxRange.value = maxNumber.value;
+    if (eventType === 'change') maxNumber.value = normalizePayOnBlur(maxNumber.value);
+    maxRange.value = maxNumber.value === '' ? '0' : String(payToSlider(maxNumber.value));
   }
 }
 
