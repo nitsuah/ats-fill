@@ -94,7 +94,12 @@ test('pickComboboxFallback: explicit yes/no answer', () => {
 });
 
 test('pickComboboxFallback: work authorization label case', () => {
-  const window = load(``);
+  const window = load(`
+    <form>
+      <label for="wa">Work Authorization</label>
+      <input id="wa" />
+    </form>
+  `);
   const options = [
     mkOption('US Citizen'),
     mkOption('Permanent Resident')
