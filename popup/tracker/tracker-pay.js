@@ -41,4 +41,4 @@ function syncPayInputs(card, changedField, eventType) {
   }
 }
 
-export { PAY_SLIDER_MAX, PAY_SLIDER_STEP, payToSlider, normalizePayOnBlur, syncPayInputs };
+export { PAY_SLIDER_MAX, PAY_SLIDER_STEP, payToSlider, normalizePayOnBlur, syncPayInputs }; 
