@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
+import { CONTENT_SOURCE as CONTENT_JS } from './helpers/content-source.mjs';
 
-const CONTENT_JS = readFileSync(new URL('../content/content.js', import.meta.url), 'utf8');
 
 function keys(href) {
   const sandbox = {

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
+import { CONTENT_SOURCE as CONTENT_JS } from './helpers/content-source.mjs';
 
 // Company/title capture for tracker entries. Each page below mirrors a real
 // capture that saved a bad company:
@@ -10,7 +10,6 @@ import { JSDOM } from 'jsdom';
 //   - Workday on *.myworkdayjobs.com wasn't routed as Workday, and its JSON-LD
 //     hiringOrganization carries a legal-entity code ("100 Everfox Holdings, LLC").
 //   - Monster apply flow → title "My Application - …", no company.
-const CONTENT_JS = readFileSync(new URL('../content/content.js', import.meta.url), 'utf8');
 
 function extractFromPage({ url, title = '', body = '', jsonLd: jsonLdInput = null }) {
   const ld = jsonLdInput ? `<script type="application/ld+json">${JSON.stringify(jsonLdInput)}</script>` : '';

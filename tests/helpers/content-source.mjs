@@ -1,6 +1,7 @@
-// tests/helpers/content-source.mjs
-export const CONTENT_FILES = ['content/content.js'];
-export const CONTENT_SOURCE = CONTENT_FILES.map(file => {
-  const path = `C:/Users/ajhar/code/ats-fill-imp_2612021745_331_ats-fill/${file}`;
-  return require('fs').readFileSync(path, 'utf8');
-}).join('\n');
+import { readFileSync } from 'node:fs';
+
+// The content script's files in load order. Tests evaluate them as one script, the way they share one global scope in a page.
+export const CONTENT_FILES = ['content/combobox-pick.js', 'content/content.js'];
+export const CONTENT_SOURCE = CONTENT_FILES
+  .map((file) => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8'))
+  .join('\n');
