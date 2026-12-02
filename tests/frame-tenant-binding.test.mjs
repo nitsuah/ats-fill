@@ -2,14 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { generateKeyPairSync } from 'node:crypto';
-import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { matchesExpectedFillDocument as moduleGuard, atsFrameTenant as moduleTenant } from '../content/fill-url-guard.js';
 import { findExtensionId, extensionIdFromKey, STORE_EXTENSION_ID } from '../scripts/tracker/cdp.mjs';
+import { CONTENT_SOURCE as CONTENT_JS } from './helpers/content-source.mjs';
 
 // Load the shipped classic content script and drive its real message listener.
-const CONTENT_JS = readFileSync(new URL('../content/content.js', import.meta.url), 'utf8');
 const TOP = 'https://careers.example/apply?id=1';
 const GH_FRAME = 'https://job-boards.greenhouse.io/embed/job_app?for=acme&token=1';
 

@@ -1,12 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
+import { CONTENT_SOURCE as CONTENT_JS } from './helpers/content-source.mjs';
 
 // Greenhouse forms embedded in a career page (databricks.com/careers embedding
 // job-boards.greenhouse.io/embed/job_app). The host page and the iframe both run
 // the content script; exactly one of them must answer and log each fill.
-const CONTENT_JS = readFileSync(new URL('../content/content.js', import.meta.url), 'utf8');
 
 const EMBED_URL = 'https://job-boards.greenhouse.io/embed/job_app?for=databricks&token=8548986002';
 const PARENT_JOB_URL = 'https://databricks.com/company/careers/open-positions/job?gh_jid=8548986002';

@@ -1,13 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
+import { CONTENT_SOURCE as CONTENT_JS } from './helpers/content-source.mjs';
 
 // Trust rules for the live content script: what ats-fill typed must not be
 // treated as the user's own answer (drafts, learned memory), radio groups are
 // learned under their question, and the saved resume only goes into
 // Resume/CV upload fields.
-const CONTENT_JS = readFileSync(new URL('../content/content.js', import.meta.url), 'utf8');
 
 function load(body) {
   const dom = new JSDOM(`<!doctype html><html><body>${body}</body></html>`, {

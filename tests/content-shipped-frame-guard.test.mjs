@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
+import { CONTENT_SOURCE as CONTENT_JS } from './helpers/content-source.mjs';
 
 // manifest.json injects content/content.js as a classic script, so its inline
 // frame guard is the shipped one. Load that file itself in a sandbox.
-const CONTENT_JS = readFileSync(new URL('../content/content.js', import.meta.url), 'utf8');
 const GUARD_JS = readFileSync(new URL('../content/fill-url-guard.js', import.meta.url), 'utf8');
 
 function atsList(source) {

@@ -1,10 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import { readFileSync } from 'node:fs';
+import { CONTENT_SOURCE as CONTENT_JS } from './helpers/content-source.mjs';
 
 // Load the shipped classic content script and drive its real message listener.
-const CONTENT_JS = readFileSync(new URL('../content/content.js', import.meta.url), 'utf8');
 const EXPECTED = 'https://jobs.example/apply?id=1';
 
 function load({ frameUrl = EXPECTED, referrer = EXPECTED, top = true } = {}) {

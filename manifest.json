@@ -82,6 +82,7 @@
         "https://*/job/*"
       ],
       "js": [
+        "content/combobox-pick.js",
         "content/content.js"
       ],
       "run_at": "document_idle",
