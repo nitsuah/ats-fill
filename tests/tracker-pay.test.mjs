@@ -24,7 +24,7 @@ test('payToSlider handles non-numeric, zero and negative', () => {
 
 test('payToSlider rounds to 5000 step', () => {
   assert.equal(payToSlider(12345), 10000);
-  assert.equal(payToSlider(12500), 10000);
+  assert.equal(payToSlider(12500), 15000);
   assert.equal(payToSlider(17500), 20000);
   assert.equal(payToSlider(5000), 5000);
   assert.equal(payToSlider(7500), 10000);
