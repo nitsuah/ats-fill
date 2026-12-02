@@ -11,7 +11,7 @@ import { showScreen } from '../ux/navigation.js';
 import { setStatus } from '../ux/state.js';
 import { fillTrackerDraftForm, readTrackerDraftForm, resetTrackerDraftForm } from '../forms/forms.js';
 import { openInterviewPrepForApplication } from '../ux/interview-prep.js';
-import { PAY_SLIDER_MAX, PAY_SLIDER_STEP, syncPayInputs } from './tracker-pay.js';
+import { syncPayInputs } from './tracker-pay.js';
 
 // ── Status helpers ──────────────────────────────────────────────────────────
 

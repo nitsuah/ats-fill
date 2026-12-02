@@ -148,3 +148,34 @@ test('syncPayInputs - missing any element is a no-op', () => {
   // Should not throw
   syncPayInputs(card, maxRange, 'input');
 });
+
+function payCard(values) {
+  const el = (value, dataset = {}) => ({ value, dataset });
+  const parts = {
+    '[data-pay-range="min"]': el('0'),
+    '[data-pay-range="max"]': el('0'),
+    '[data-field="pay_min"]': el(values.min, { field: 'pay_min' }),
+    '[data-field="pay_max"]': el(values.max, { field: 'pay_max' }),
+  };
+  return { querySelector: (sel) => parts[sel], minRange: parts['[data-pay-range="min"]'], maxRange: parts['[data-pay-range="max"]'], min: parts['[data-field="pay_min"]'], max: parts['[data-field="pay_max"]'] };
+}
+
+test('syncPayInputs - typing never rewrites the number, change does', () => {
+  const card = payCard({ min: '12345.67', max: '98765.4' });
+  syncPayInputs(card, card.min, 'input');
+  assert.equal(card.min.value, '12345.67');
+  syncPayInputs(card, card.min, 'change');
+  assert.equal(card.min.value, '12346');
+  syncPayInputs(card, card.max, 'change');
+  assert.equal(card.max.value, '98765');
+});
+
+test('syncPayInputs - every call mirrors both sliders, and an empty number is 0', () => {
+  const card = payCard({ min: '60000', max: '' });
+  card.maxRange.value = '250000';
+  syncPayInputs(card, card.min, 'input');
+  assert.equal(card.minRange.value, '60000');
+  assert.equal(card.maxRange.value, '0');
+  syncPayInputs(card, undefined, undefined);
+  assert.equal(card.minRange.value, '60000');
+});
