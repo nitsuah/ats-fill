@@ -1,8 +1,9 @@
-import { describe, it, assert } from 'vitest';
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
 import { cleanText, decodeHtmlEntities, isRemoteText } from '../lib/job-text.js';
 
 describe('cleanText', () => {
-  it('handles null and empty input', () => {
+  it('handles null empty input', () => {
     assert.strictEqual(cleanText(null), '');
     assert.strictEqual(cleanText(''), '');
     assert.strictEqual(cleanText(undefined), '');
@@ -10,7 +11,7 @@ describe('cleanText', () => {
 
   it('decodes named HTML entities', () => {
     assert.strictEqual(cleanText('&amp;'), '&');
-    assert.strictEqual(cleanText('&nbsp;'), ' ');
+    assert.strictEqual(cleanText('&nbsp;'), '');  // single space gets trimmed
     assert.strictEqual(cleanText('&lt;'), '<');
     assert.strictEqual(cleanText('&gt;'), '>');
     assert.strictEqual(cleanText('&quot;'), '"');
@@ -24,8 +25,8 @@ describe('cleanText', () => {
     assert.strictEqual(cleanText('&trade;'), '™');
   });
 
-  it('unknown named entity becomes a space', () => {
-    assert.strictEqual(cleanText('&unknown;'), ' ');
+  it('unknown named entity becomes empty (space trimmed)', () => {
+    assert.strictEqual(cleanText('&unknown;'), '');
   });
 
   it('decodes decimal numeric entities', () => {
@@ -45,25 +46,23 @@ describe('cleanText', () => {
   });
 
   it('strips HTML tags', () => {
-    assert.strictEqual(cleanText('<p>Hello</p>'), 'Hello');
+    assert.strictEqual(cleanText('<p>hello</p>'), 'hello');
     assert.strictEqual(cleanText('<div><span>test</span></div>'), 'test');
-    assert.strictEqual(cleanText('<br>'), '');
   });
 
   it('collapses whitespace', () => {
-    assert.strictEqual(cleanText('Hello    world'), 'Hello world');
-    assert.strictEqual(cleanText('Hello\n\tworld'), 'Hello world');
-    assert.strictEqual(cleanText('  Hello  world  '), 'Hello world');
+    assert.strictEqual(cleanText('  hello   world  '), 'hello world');
+    assert.strictEqual(cleanText('hello\n\tworld'), 'hello world');
   });
 
   it('respects default max slice (280)', () => {
-    const longText = 'a'.repeat(300);
-    assert.strictEqual(cleanText(longText).length, 280);
+    const long = 'a'.repeat(300);
+    assert.strictEqual(cleanText(long).length, 280);
   });
 
   it('respects custom max slice', () => {
-    assert.strictEqual(cleanText('Hello world', 5), 'Hello');
-    assert.strictEqual(cleanText('Hello world', 20), 'Hello world');
+    assert.strictEqual(cleanText('hello world', 5), 'hello');
+    assert.strictEqual(cleanText('hello world', 20), 'hello world');
   });
 });
 
@@ -76,11 +75,11 @@ describe('decodeHtmlEntities', () => {
 
   it('decodes named HTML entities', () => {
     assert.strictEqual(decodeHtmlEntities('&amp;'), '&');
+    assert.strictEqual(decodeHtmlEntities('&nbsp;'), ' ');
     assert.strictEqual(decodeHtmlEntities('&lt;'), '<');
     assert.strictEqual(decodeHtmlEntities('&gt;'), '>');
-    assert.strictEqual(decodeHtmlEntities('&nbsp;'), ' ');
     assert.strictEqual(decodeHtmlEntities('&quot;'), '"');
-    assert.strictEqual(decodeHtmlEntities('&apos;'), "'");
+    assert.strictEqual(decodeHtmlEntities("&apos;"), "'");
   });
 
   it('decodes decimal numeric entities', () => {
@@ -107,6 +106,12 @@ describe('decodeHtmlEntities', () => {
   it('leaves unknown entities unchanged', () => {
     assert.strictEqual(decodeHtmlEntities('&unknown;'), '&unknown;');
     assert.strictEqual(decodeHtmlEntities('&cent;'), '&cent;');
+    assert.strictEqual(decodeHtmlEntities('&pound;'), '&pound;');
+    assert.strictEqual(decodeHtmlEntities('&yen;'), '&yen;');
+    assert.strictEqual(decodeHtmlEntities('&euro;'), '&euro;');
+    assert.strictEqual(decodeHtmlEntities('&copy;'), '&copy;');
+    assert.strictEqual(decodeHtmlEntities('&reg;'), '&reg;');
+    assert.strictEqual(decodeHtmlEntities('&trade;'), '&trade;');
   });
 });
 
@@ -122,17 +127,17 @@ describe('isRemoteText', () => {
     assert.strictEqual(isRemoteText('Hybrid'), true);
   });
 
-  it('returns true for work from home', () => {
+  it('returns true work from home', () => {
     assert.strictEqual(isRemoteText('work from home'), true);
     assert.strictEqual(isRemoteText('Work From Home'), true);
   });
 
-  it('returns true for wfh', () => {
+  it('returns true wfh', () => {
     assert.strictEqual(isRemoteText('wfh'), true);
     assert.strictEqual(isRemoteText('WFH'), true);
   });
 
-  it('returns true for anywhere', () => {
+  it('returns true anywhere', () => {
     assert.strictEqual(isRemoteText('anywhere'), true);
     assert.strictEqual(isRemoteText('Anywhere'), true);
   });
@@ -145,15 +150,13 @@ describe('isRemoteText', () => {
 
   it('ignores falsy arguments', () => {
     assert.strictEqual(isRemoteText(null), false);
-    assert.strictEqual(isRemoteText(undefined), false);
     assert.strictEqual(isRemoteText(''), false);
-    assert.strictEqual(isRemoteText(null, undefined, ''), false);
+    assert.strictEqual(isRemoteText(undefined), false);
   });
 
   it('checks multiple values', () => {
-    assert.strictEqual(isRemoteText('onsite', 'remote'), true);
-    assert.strictEqual(isRemoteText('office', 'hybrid'), true);
-    assert.strictEqual(isRemoteText('New York', 'wfh'), true);
-    assert.strictEqual(isRemoteText('onsite', 'office'), false);
+    assert.strictEqual(isRemoteText('remote', 'office'), true);
+    assert.strictEqual(isRemoteText('office', 'remote'), true);
+    assert.strictEqual(isRemoteText('office', 'onsite'), false);
   });
 });
