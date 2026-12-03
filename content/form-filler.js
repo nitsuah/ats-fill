@@ -158,7 +158,51 @@ function getAssociatedLabelText(el) {
   return el.closest('label')?.textContent || null;
 }
 
+/** The legend of a fieldset whose only choice group is el's, or null. */
+function getOwnGroupLegend(el, container) {
+  const isChoice = (node) => /^(radio|checkbox)$/i.test(node.getAttribute('type') || '');
+  if (!isChoice(el) || !el.name || container.tagName !== 'FIELDSET') return null;
+  const sharesFieldset = Array.from(container.querySelectorAll('input'))
+    .some((other) => isChoice(other) && other.name !== el.name);
+  if (sharesFieldset) return null;
+  const legend = container.querySelector(':scope > legend')?.textContent?.trim();
+  return legend && legend.length <= 300 ? legend : null;
+}
+
 function getFieldContextText(el) {
+  const containers = [
+    el.closest('fieldset'),
+    el.closest('[role="radiogroup"]'),
+    el.closest('[role="group"]'),
+    el.closest('section'),
+    el.parentElement,
+  ].filter(Boolean);
+
+  for (const container of containers) {
+    // Skip container if it holds another form control that is not part of el
+    const hasOtherControl = Array.from(container.querySelectorAll('input, select, textarea')).some((other) => {
+      if (other === el) return false;
+      const type = (other.getAttribute('type') || '').toLowerCase();
+      if (type === 'hidden' || type === 'submit' || type === 'button' || type === 'reset' || type === 'file') return false;
+      if ((type === 'radio' || type === 'checkbox') && other.name && other.name === el.name && other.name !== '') return false;
+      return true;
+    });
+    if (hasOtherControl) {
+      // A radio/checkbox group with a follow-up input still owns its legend.
+      const legend = getOwnGroupLegend(el, container);
+      if (legend) return legend;
+      continue;
+    }
+
+    const text = container.innerText?.trim();
+    if (text && text.length <= 300) return text;
+  }
+
+  return null;
+}
+
+/** Draft keys use the unscoped context text, so already-saved drafts keep restoring. */
+function getDraftFieldContextText(el) {
   const containers = [
     el.closest('fieldset'),
     el.closest('[role="radiogroup"]'),
@@ -493,7 +537,7 @@ export function getDraftFieldKey(el) {
     el.getAttribute('aria-label'),
     el.getAttribute('data-label'),
     getAssociatedLabelText(el),
-    getFieldContextText(el),
+    getDraftFieldContextText(el),
   ].filter(Boolean).join(' | '));
 
   if (type === 'radio' || type === 'checkbox') {
