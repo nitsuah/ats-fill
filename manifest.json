@@ -83,6 +83,12 @@
       ],
       "js": [
         "content/combobox-pick.js",
+        "content/frame-guard.js",
+        "content/job-extract.js",
+        "content/field-fill.js",
+        "content/field-widgets.js",
+        "content/auto-submit.js",
+        "content/draft-persistence.js",
         "content/content.js"
       ],
       "run_at": "document_idle",

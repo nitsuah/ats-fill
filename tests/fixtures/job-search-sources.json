@@ -1,0 +1,1200 @@
+{
+ "exports": [
+  "ADZUNA_ENDPOINT",
+  "ARBEITNOW_ENDPOINT",
+  "HACKAJOB_SITEMAP_ENDPOINT",
+  "HN_ALGOLIA_ENDPOINT",
+  "INDEED_BASE_URL",
+  "INDEED_RSS_ENDPOINT",
+  "JOBICY_ENDPOINT",
+  "JOB_SOURCES",
+  "JOOBLE_ENDPOINT",
+  "LINKEDIN_VOYAGER_ENDPOINT",
+  "MUSE_ENDPOINT",
+  "REED_ENDPOINT",
+  "REMOTECO_RSS_ENDPOINT",
+  "REMOTEOK_ENDPOINT",
+  "REMOTIVE_ENDPOINT",
+  "USAJOBS_ENDPOINT",
+  "WORKINGNOMADS_ENDPOINT",
+  "WWR_RSS_ENDPOINT",
+  "buildCustomJobSources",
+  "dedupeJobs",
+  "detectAtsLabelFromUrl",
+  "fetchJobFeedText",
+  "jobMatchesQuery",
+  "jobPassesPayFilter",
+  "listJobSources",
+  "normalizeAdzunaJob",
+  "normalizeArbeitnowJob",
+  "normalizeCustomRssJob",
+  "normalizeHackajobJob",
+  "normalizeHnComment",
+  "normalizeIndeedJob",
+  "normalizeJobicyJob",
+  "normalizeJoobleJob",
+  "normalizeLinkedInJob",
+  "normalizeMuseJob",
+  "normalizeReedJob",
+  "normalizeRemoteCoJob",
+  "normalizeRemoteOkJob",
+  "normalizeRemotiveJob",
+  "normalizeUsaJobsJob",
+  "normalizeWorkingNomadsJob",
+  "normalizeWwrJob",
+  "parseHackajobJsonLd",
+  "parseJobPay",
+  "parseLinkedInVoyagerResponse",
+  "resolveActiveSources",
+  "searchJobs"
+ ],
+ "sources": [
+  {
+   "id": "remotive",
+   "label": "Remotive",
+   "keyless": true,
+   "session": false,
+   "custom": false,
+   "available": true,
+   "requires": null
+  },
+  {
+   "id": "arbeitnow",
+   "label": "Arbeitnow",
+   "keyless": true,
+   "session": false,
+   "custom": false,
+   "available": true,
+   "requires": null
+  },
+  {
+   "id": "themuse",
+   "label": "The Muse",
+   "keyless": true,
+   "session": false,
+   "custom": false,
+   "available": true,
+   "requires": null
+  },
+  {
+   "id": "adzuna",
+   "label": "Adzuna",
+   "keyless": false,
+   "session": false,
+   "custom": false,
+   "available": true,
+   "requires": "Adzuna API keys (AI panel)"
+  },
+  {
+   "id": "usajobs",
+   "label": "USAJOBS",
+   "keyless": false,
+   "session": false,
+   "custom": false,
+   "available": true,
+   "requires": "USAJOBS email + API key (AI panel)"
+  },
+  {
+   "id": "remoteok",
+   "label": "Remote OK",
+   "keyless": true,
+   "session": false,
+   "custom": false,
+   "available": true,
+   "requires": null
+  },
+  {
+   "id": "jobicy",
+   "label": "Jobicy",
+   "keyless": true,
+   "session": false,
+   "custom": false,
+   "available": true,
+   "requires": null
+  },
+  {
+   "id": "workingnomads",
+   "label": "Working Nomads",
+   "keyless": true,
+   "session": false,
+   "custom": false,
+   "available": true,
+   "requires": null
+  },
+  {
+   "id": "reed",
+   "label": "Reed",
+   "keyless": false,
+   "session": false,
+   "custom": false,
+   "available": true,
+   "requires": "Reed API key (AI panel)"
+  },
+  {
+   "id": "jooble",
+   "label": "Jooble",
+   "keyless": false,
+   "session": false,
+   "custom": false,
+   "available": true,
+   "requires": "Jooble API key (AI panel)"
+  },
+  {
+   "id": "hn-hiring",
+   "label": "HN: Who's Hiring",
+   "keyless": true,
+   "session": false,
+   "custom": false,
+   "available": true,
+   "requires": null
+  },
+  {
+   "id": "weworkremotely",
+   "label": "We Work Remotely",
+   "keyless": true,
+   "session": false,
+   "custom": false,
+   "available": true,
+   "requires": null
+  },
+  {
+   "id": "remoteco",
+   "label": "remote.co",
+   "keyless": true,
+   "session": false,
+   "custom": false,
+   "available": true,
+   "requires": null
+  },
+  {
+   "id": "indeed",
+   "label": "Indeed",
+   "keyless": false,
+   "session": false,
+   "custom": false,
+   "available": true,
+   "requires": null
+  },
+  {
+   "id": "linkedin",
+   "label": "LinkedIn",
+   "keyless": false,
+   "session": true,
+   "custom": false,
+   "available": true,
+   "requires": "Sign in to LinkedIn in any open browser tab"
+  },
+  {
+   "id": "hackajob",
+   "label": "Hackajob",
+   "keyless": true,
+   "session": false,
+   "custom": false,
+   "available": true,
+   "requires": null
+  },
+  {
+   "id": "custom-my-feed-ah83qq",
+   "label": "My Feed",
+   "keyless": true,
+   "session": false,
+   "custom": true,
+   "available": true,
+   "requires": null
+  }
+ ],
+ "runs": {
+  "remotive": {
+   "requests": [
+    {
+     "url": "https://remotive.com/api/remote-jobs?limit=40&search=engineer",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store"
+     }
+    }
+   ],
+   "result": {
+    "jobs": [
+     {
+      "id": "remotive:1",
+      "title": "Engineer",
+      "company": "Acme",
+      "location": "Remote",
+      "salary": "$90k - $110k",
+      "remote": true,
+      "url": "https://example.com/j/1",
+      "atsLabel": null,
+      "source": "Remotive",
+      "employment_type": "",
+      "posted": "2026-09-01T00:00:00.000Z",
+      "tags": [],
+      "description": "engineer"
+     }
+    ],
+    "sources": [
+     {
+      "id": "remotive",
+      "name": "Remotive",
+      "ok": true,
+      "count": 1
+     }
+    ]
+   }
+  },
+  "arbeitnow": {
+   "requests": [
+    {
+     "url": "https://www.arbeitnow.com/api/job-board-api",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store"
+     }
+    }
+   ],
+   "result": {
+    "jobs": [
+     {
+      "id": "arbeitnow:https://example.com/j/1",
+      "title": "Engineer",
+      "company": "Acme",
+      "location": "Unknown",
+      "salary": "",
+      "remote": false,
+      "url": "https://example.com/j/1",
+      "atsLabel": null,
+      "source": "Arbeitnow",
+      "employment_type": "",
+      "posted": "2025-09-01T04:13:20.000Z",
+      "tags": [],
+      "description": "engineer"
+     }
+    ],
+    "sources": [
+     {
+      "id": "arbeitnow",
+      "name": "Arbeitnow",
+      "ok": true,
+      "count": 1
+     }
+    ]
+   }
+  },
+  "themuse": {
+   "requests": [
+    {
+     "url": "https://www.themuse.com/api/public/jobs?page=1",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store"
+     }
+    },
+    {
+     "url": "https://www.themuse.com/api/public/jobs?page=2",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store"
+     }
+    }
+   ],
+   "result": {
+    "jobs": [
+     {
+      "id": "themuse:2",
+      "title": "Engineer",
+      "company": "Muse Co",
+      "location": "Flexible",
+      "salary": "",
+      "remote": false,
+      "url": "https://example.com/m",
+      "atsLabel": null,
+      "source": "The Muse",
+      "employment_type": "",
+      "posted": "",
+      "tags": [],
+      "description": ""
+     }
+    ],
+    "sources": [
+     {
+      "id": "themuse",
+      "name": "The Muse",
+      "ok": true,
+      "count": 2
+     }
+    ]
+   }
+  },
+  "adzuna": {
+   "requests": [
+    {
+     "url": "https://api.adzuna.com/v1/api/jobs/gb/search/1?app_id=id&app_key=key&results_per_page=40&content-type=application%2Fjson&what=engineer",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store"
+     }
+    }
+   ],
+   "result": {
+    "jobs": [
+     {
+      "id": "adzuna:3",
+      "title": "Engineer",
+      "company": "Adz",
+      "location": "Unknown",
+      "salary": "£1,000 - £2,000",
+      "remote": false,
+      "url": "https://example.com/a",
+      "atsLabel": null,
+      "source": "Adzuna",
+      "employment_type": "",
+      "posted": "",
+      "tags": [],
+      "description": ""
+     }
+    ],
+    "sources": [
+     {
+      "id": "adzuna",
+      "name": "Adzuna",
+      "ok": true,
+      "count": 1
+     }
+    ]
+   }
+  },
+  "usajobs": {
+   "requests": [
+    {
+     "url": "https://data.usajobs.gov/api/search?ResultsPerPage=40&Keyword=engineer",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store",
+      "headers": {
+       "Authorization-Key": "k",
+       "User-Agent": "a@example.com"
+      }
+     }
+    }
+   ],
+   "result": {
+    "jobs": [
+     {
+      "id": "usajobs:4",
+      "title": "Engineer",
+      "company": "Agency",
+      "location": "United States",
+      "salary": "$50,000 - $60,000",
+      "remote": false,
+      "url": "https://example.com/u",
+      "atsLabel": "USAJOBS",
+      "source": "USAJOBS",
+      "employment_type": "",
+      "posted": "",
+      "tags": [],
+      "description": ""
+     }
+    ],
+    "sources": [
+     {
+      "id": "usajobs",
+      "name": "USAJOBS",
+      "ok": true,
+      "count": 1
+     }
+    ]
+   }
+  },
+  "remoteok": {
+   "requests": [
+    {
+     "url": "https://remoteok.com/api",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store",
+      "headers": {
+       "Accept": "application/json"
+      }
+     }
+    }
+   ],
+   "result": {
+    "jobs": [
+     {
+      "id": "remoteok:1",
+      "title": "Engineer",
+      "company": "Acme",
+      "location": "Remote",
+      "salary": "",
+      "remote": true,
+      "url": "https://example.com/j/1",
+      "atsLabel": null,
+      "source": "Remote OK",
+      "employment_type": "",
+      "posted": "2026-09-01T00:00:00.000Z",
+      "tags": [],
+      "description": "engineer"
+     }
+    ],
+    "sources": [
+     {
+      "id": "remoteok",
+      "name": "Remote OK",
+      "ok": true,
+      "count": 1
+     }
+    ]
+   }
+  },
+  "jobicy": {
+   "requests": [
+    {
+     "url": "https://jobicy.com/api/v2/remote-jobs?count=50&tag=engineer",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store"
+     }
+    }
+   ],
+   "result": {
+    "jobs": [
+     {
+      "id": "jobicy:1",
+      "title": "Engineer",
+      "company": "Acme",
+      "location": "Remote",
+      "salary": "",
+      "remote": true,
+      "url": "https://example.com/j/1",
+      "atsLabel": null,
+      "source": "Jobicy",
+      "employment_type": "",
+      "posted": "",
+      "tags": [],
+      "description": ""
+     }
+    ],
+    "sources": [
+     {
+      "id": "jobicy",
+      "name": "Jobicy",
+      "ok": true,
+      "count": 1
+     }
+    ]
+   }
+  },
+  "workingnomads": {
+   "requests": [
+    {
+     "url": "https://www.workingnomads.com/api/exposed_jobs/",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store"
+     }
+    }
+   ],
+   "result": {
+    "jobs": [
+     {
+      "id": "workingnomads:1",
+      "title": "Engineer",
+      "company": "Acme",
+      "location": "Remote",
+      "salary": "$90k - $110k",
+      "remote": true,
+      "url": "https://example.com/j/1",
+      "atsLabel": null,
+      "source": "Working Nomads",
+      "employment_type": "",
+      "posted": "",
+      "tags": [],
+      "description": "engineer"
+     }
+    ],
+    "sources": [
+     {
+      "id": "workingnomads",
+      "name": "Working Nomads",
+      "ok": true,
+      "count": 1
+     }
+    ]
+   }
+  },
+  "reed": {
+   "requests": [
+    {
+     "url": "https://www.reed.co.uk/api/1.0/search?resultsToTake=40&keywords=engineer&locationName=Leeds",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store",
+      "headers": {
+       "Authorization": "Basic cms6"
+      }
+     }
+    }
+   ],
+   "result": {
+    "jobs": [
+     {
+      "id": "reed:5",
+      "title": "Engineer",
+      "company": "Reedy",
+      "location": "United Kingdom",
+      "salary": "£1 - £2",
+      "remote": false,
+      "url": "https://example.com/r",
+      "atsLabel": null,
+      "source": "Reed",
+      "employment_type": "",
+      "posted": "",
+      "tags": [],
+      "description": ""
+     }
+    ],
+    "sources": [
+     {
+      "id": "reed",
+      "name": "Reed",
+      "ok": true,
+      "count": 1
+     }
+    ]
+   }
+  },
+  "jooble": {
+   "requests": [
+    {
+     "url": "https://jooble.org/api/jk",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store",
+      "method": "POST",
+      "headers": {
+       "Content-Type": "application/json"
+      },
+      "body": "{\"keywords\":\"engineer\",\"location\":\"Oslo\",\"page\":\"1\",\"ResultOnPage\":\"20\"}"
+     }
+    }
+   ],
+   "result": {
+    "jobs": [
+     {
+      "id": "jooble:https://example.com/jo",
+      "title": "Engineer",
+      "company": "Joo",
+      "location": "Unknown",
+      "salary": "",
+      "remote": false,
+      "url": "https://example.com/jo",
+      "atsLabel": null,
+      "source": "Jooble",
+      "employment_type": "",
+      "posted": "2026-09-02T00:00:00.000Z",
+      "tags": [],
+      "description": ""
+     }
+    ],
+    "sources": [
+     {
+      "id": "jooble",
+      "name": "Jooble",
+      "ok": true,
+      "count": 1
+     }
+    ]
+   }
+  },
+  "hn-hiring": {
+   "requests": [
+    {
+     "url": "https://hn.algolia.com/api/v1/search/search_by_date?query=Ask%20HN%3A%20Who%20is%20hiring%3F&tags=story,ask_hn&hitsPerPage=1",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store"
+     }
+    },
+    {
+     "url": "https://hn.algolia.com/api/v1/search?tags=comment,story_99&hitsPerPage=50&query=engineer",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store"
+     }
+    }
+   ],
+   "result": {
+    "jobs": [
+     {
+      "id": "hn:7",
+      "title": "Engineer",
+      "company": "Initech",
+      "location": "Remote",
+      "salary": "",
+      "remote": true,
+      "url": "https://news.ycombinator.com/item?id=7",
+      "atsLabel": null,
+      "source": "HN: Who's Hiring",
+      "employment_type": "",
+      "posted": "2026-09-03T00:00:00.000Z",
+      "tags": [],
+      "description": "Initech | Engineer | Remote | $150k Apply at https://jobs.lever.co/initech"
+     }
+    ],
+    "sources": [
+     {
+      "id": "hn-hiring",
+      "name": "HN: Who's Hiring",
+      "ok": true,
+      "count": 1
+     }
+    ]
+   }
+  },
+  "weworkremotely": {
+   "requests": [
+    {
+     "url": "https://weworkremotely.com/remote-jobs.rss",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store"
+     }
+    }
+   ],
+   "result": {
+    "jobs": [
+     {
+      "id": "wwr:https://example.com/w",
+      "title": "Engineer",
+      "company": "Figma",
+      "location": "Remote",
+      "salary": "",
+      "remote": true,
+      "url": "https://example.com/w",
+      "atsLabel": null,
+      "source": "We Work Remotely",
+      "employment_type": "",
+      "posted": "2026-09-01T10:00:00.000Z",
+      "tags": [],
+      "description": "Remote engineer work. Company: Hooli Location: Reno, NV Salary: $100k - $120k"
+     }
+    ],
+    "sources": [
+     {
+      "id": "weworkremotely",
+      "name": "We Work Remotely",
+      "ok": true,
+      "count": 1
+     }
+    ]
+   }
+  },
+  "remoteco": {
+   "requests": [
+    {
+     "url": "https://remote.co/remote-jobs/feed/",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store"
+     }
+    }
+   ],
+   "result": {
+    "jobs": [
+     {
+      "id": "remoteco:https://example.com/rc",
+      "title": "Engineer",
+      "company": "Initrode",
+      "location": "Remote",
+      "salary": "",
+      "remote": true,
+      "url": "https://example.com/rc",
+      "atsLabel": null,
+      "source": "remote.co",
+      "employment_type": "",
+      "posted": "2026-09-01T10:00:00.000Z",
+      "tags": [],
+      "description": "Remote engineer work. Company: Hooli Location: Reno, NV Salary: $100k - $120k"
+     }
+    ],
+    "sources": [
+     {
+      "id": "remoteco",
+      "name": "remote.co",
+      "ok": true,
+      "count": 1
+     }
+    ]
+   }
+  },
+  "indeed": {
+   "requests": [
+    {
+     "url": "https://www.indeed.com/rss?q=engineer&l=&radius=50&sort=date",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store"
+     }
+    }
+   ],
+   "result": {
+    "jobs": [
+     {
+      "id": "indeed:abc",
+      "title": "Engineer",
+      "company": "Hooli",
+      "location": "Reno, NV",
+      "salary": "$100k - $120k",
+      "salary_min": 100000,
+      "salary_max": 120000,
+      "salary_interval": "yearly",
+      "remote": true,
+      "url": "https://www.indeed.com/viewjob?jk=abc",
+      "atsLabel": null,
+      "source": "Indeed",
+      "employment_type": "",
+      "posted": "2026-09-01T10:00:00.000Z",
+      "tags": [],
+      "description": "Remote engineer work. Company: Hooli Location: Reno, NV Salary: $100k - $120k"
+     }
+    ],
+    "sources": [
+     {
+      "id": "indeed",
+      "name": "Indeed",
+      "ok": true,
+      "count": 1
+     }
+    ]
+   }
+  },
+  "linkedin": {
+   "requests": [
+    {
+     "tabId": 1,
+     "message": {
+      "type": "FETCH_LINKEDIN_JOBS",
+      "payload": {
+       "query": "engineer",
+       "csrfToken": "ajax:1"
+      }
+     }
+    }
+   ],
+   "result": {
+    "jobs": [
+     {
+      "id": "linkedin:42",
+      "title": "Engineer",
+      "company": "Linked Co",
+      "location": "",
+      "salary": "$70/hr",
+      "remote": false,
+      "url": "https://www.linkedin.com/jobs/view/42/",
+      "atsLabel": "LinkedIn",
+      "source": "LinkedIn",
+      "employment_type": "",
+      "posted": "",
+      "tags": [],
+      "description": "",
+      "salary_min": 70,
+      "salary_max": 70,
+      "salary_interval": "hourly"
+     }
+    ],
+    "sources": [
+     {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "ok": true,
+      "count": 1
+     }
+    ]
+   }
+  },
+  "hackajob": {
+   "requests": [
+    {
+     "url": "https://hackajob.com/sitemap-jobs.xml",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store",
+      "redirect": "follow"
+     }
+    },
+    {
+     "url": "https://hackajob.com/job/aaaa-1111",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store",
+      "redirect": "follow"
+     }
+    }
+   ],
+   "result": {
+    "jobs": [
+     {
+      "id": "hackajob:aaaa-1111",
+      "title": "Engineer",
+      "company": "Hack",
+      "location": "Unknown",
+      "salary": "$80k - $90k",
+      "salary_min": 80000,
+      "salary_max": 90000,
+      "salary_interval": "yearly",
+      "remote": false,
+      "url": "https://hackajob.com/job/aaaa-1111",
+      "atsLabel": null,
+      "source": "Hackajob",
+      "employment_type": "Full-time",
+      "posted": "2026-09-04T00:00:00.000Z",
+      "tags": [
+       "js",
+       "node"
+      ],
+      "description": ""
+     }
+    ],
+    "sources": [
+     {
+      "id": "hackajob",
+      "name": "Hackajob",
+      "ok": true,
+      "count": 1
+     }
+    ]
+   }
+  },
+  "custom-my-feed-ah83qq": {
+   "requests": [
+    {
+     "url": "https://feeds.example.org/jobs.rss?q=engineer",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store",
+      "redirect": "error"
+     }
+    }
+   ],
+   "result": {
+    "jobs": [
+     {
+      "id": "custom-my-feed-ah83qq:https://example.com/c",
+      "title": "Engineer",
+      "company": "Custom Co",
+      "location": "Remote",
+      "salary": "",
+      "remote": true,
+      "url": "https://example.com/c",
+      "atsLabel": null,
+      "source": "My Feed",
+      "employment_type": "",
+      "posted": "2026-09-01T10:00:00.000Z",
+      "tags": [],
+      "description": "Remote engineer work. Company: Hooli Location: Reno, NV Salary: $100k - $120k"
+     }
+    ],
+    "sources": [
+     {
+      "id": "custom-my-feed-ah83qq",
+      "name": "My Feed",
+      "ok": true,
+      "count": 1
+     }
+    ]
+   }
+  }
+ },
+ "refused": {
+  "remotive": {
+   "requests": [
+    {
+     "url": "https://remotive.com/api/remote-jobs?limit=40&search=engineer",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store"
+     }
+    }
+   ],
+   "result": {
+    "error": "All selected job sources are unavailable right now. Try again shortly."
+   }
+  },
+  "arbeitnow": {
+   "requests": [
+    {
+     "url": "https://www.arbeitnow.com/api/job-board-api",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store"
+     }
+    }
+   ],
+   "result": {
+    "error": "All selected job sources are unavailable right now. Try again shortly."
+   }
+  },
+  "themuse": {
+   "requests": [
+    {
+     "url": "https://www.themuse.com/api/public/jobs?page=1",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store"
+     }
+    }
+   ],
+   "result": {
+    "error": "All selected job sources are unavailable right now. Try again shortly."
+   }
+  },
+  "adzuna": {
+   "requests": [
+    {
+     "url": "https://api.adzuna.com/v1/api/jobs/gb/search/1?app_id=id&app_key=key&results_per_page=40&content-type=application%2Fjson&what=engineer",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store"
+     }
+    }
+   ],
+   "result": {
+    "error": "All selected job sources are unavailable right now. Try again shortly."
+   }
+  },
+  "usajobs": {
+   "requests": [
+    {
+     "url": "https://data.usajobs.gov/api/search?ResultsPerPage=40&Keyword=engineer",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store",
+      "headers": {
+       "Authorization-Key": "k",
+       "User-Agent": "a@example.com"
+      }
+     }
+    }
+   ],
+   "result": {
+    "error": "All selected job sources are unavailable right now. Try again shortly."
+   }
+  },
+  "remoteok": {
+   "requests": [
+    {
+     "url": "https://remoteok.com/api",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store",
+      "headers": {
+       "Accept": "application/json"
+      }
+     }
+    }
+   ],
+   "result": {
+    "error": "All selected job sources are unavailable right now. Try again shortly."
+   }
+  },
+  "jobicy": {
+   "requests": [
+    {
+     "url": "https://jobicy.com/api/v2/remote-jobs?count=50&tag=engineer",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store"
+     }
+    }
+   ],
+   "result": {
+    "error": "All selected job sources are unavailable right now. Try again shortly."
+   }
+  },
+  "workingnomads": {
+   "requests": [
+    {
+     "url": "https://www.workingnomads.com/api/exposed_jobs/",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store"
+     }
+    }
+   ],
+   "result": {
+    "error": "All selected job sources are unavailable right now. Try again shortly."
+   }
+  },
+  "reed": {
+   "requests": [
+    {
+     "url": "https://www.reed.co.uk/api/1.0/search?resultsToTake=40&keywords=engineer&locationName=Leeds",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store",
+      "headers": {
+       "Authorization": "Basic cms6"
+      }
+     }
+    }
+   ],
+   "result": {
+    "error": "All selected job sources are unavailable right now. Try again shortly."
+   }
+  },
+  "jooble": {
+   "requests": [
+    {
+     "url": "https://jooble.org/api/jk",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store",
+      "method": "POST",
+      "headers": {
+       "Content-Type": "application/json"
+      },
+      "body": "{\"keywords\":\"engineer\",\"location\":\"Oslo\",\"page\":\"1\",\"ResultOnPage\":\"20\"}"
+     }
+    }
+   ],
+   "result": {
+    "error": "All selected job sources are unavailable right now. Try again shortly."
+   }
+  },
+  "hn-hiring": {
+   "requests": [
+    {
+     "url": "https://hn.algolia.com/api/v1/search/search_by_date?query=Ask%20HN%3A%20Who%20is%20hiring%3F&tags=story,ask_hn&hitsPerPage=1",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store"
+     }
+    }
+   ],
+   "result": {
+    "jobs": [],
+    "sources": [
+     {
+      "id": "hn-hiring",
+      "name": "HN: Who's Hiring",
+      "ok": true,
+      "count": 0
+     }
+    ]
+   }
+  },
+  "weworkremotely": {
+   "requests": [
+    {
+     "url": "https://weworkremotely.com/remote-jobs.rss",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store"
+     }
+    }
+   ],
+   "result": {
+    "jobs": [],
+    "sources": [
+     {
+      "id": "weworkremotely",
+      "name": "We Work Remotely",
+      "ok": true,
+      "count": 0
+     }
+    ]
+   }
+  },
+  "remoteco": {
+   "requests": [
+    {
+     "url": "https://remote.co/remote-jobs/feed/",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store"
+     }
+    }
+   ],
+   "result": {
+    "jobs": [],
+    "sources": [
+     {
+      "id": "remoteco",
+      "name": "remote.co",
+      "ok": true,
+      "count": 0
+     }
+    ]
+   }
+  },
+  "indeed": {
+   "requests": [
+    {
+     "url": "https://www.indeed.com/rss?q=engineer&l=&radius=50&sort=date",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store"
+     }
+    }
+   ],
+   "result": {
+    "jobs": [],
+    "sources": [
+     {
+      "id": "indeed",
+      "name": "Indeed",
+      "ok": true,
+      "count": 0
+     }
+    ]
+   }
+  },
+  "linkedin": {
+   "requests": [
+    {
+     "tabId": 1,
+     "message": {
+      "type": "FETCH_LINKEDIN_JOBS",
+      "payload": {
+       "query": "engineer",
+       "csrfToken": "ajax:1"
+      }
+     }
+    }
+   ],
+   "result": {
+    "error": "All selected job sources are unavailable right now. Try again shortly."
+   }
+  },
+  "hackajob": {
+   "requests": [
+    {
+     "url": "https://hackajob.com/sitemap-jobs.xml",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store",
+      "redirect": "follow"
+     }
+    }
+   ],
+   "result": {
+    "error": "All selected job sources are unavailable right now. Try again shortly."
+   }
+  },
+  "custom-my-feed-ah83qq": {
+   "requests": [
+    {
+     "url": "https://feeds.example.org/jobs.rss?q=engineer",
+     "init": {
+      "credentials": "omit",
+      "cache": "no-store",
+      "redirect": "error"
+     }
+    }
+   ],
+   "result": {
+    "error": "All selected job sources are unavailable right now. Try again shortly."
+   }
+  }
+ }
+}
