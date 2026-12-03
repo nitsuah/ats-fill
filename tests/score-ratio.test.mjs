@@ -2,6 +2,10 @@ import { test, describe } from 'node:test';
 import { deepEqual, equal } from 'node:assert/strict';
 import { parseScoreRatio } from '../lib/score-ratio.js';
 
+export default [{
+  ignores: ['content/**/*.js']
+}];
+
 describe('parseScoreRatio', () => {
   test('parseScoreRatio("5 / 10") gives {score: 5, max: 10}', () => {
     deepEqual(parseScoreRatio('5 / 10'), { score: 5, max: 10 });
