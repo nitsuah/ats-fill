@@ -403,6 +403,27 @@ test('the message listener routes and refuses as before', async () => {
   window.close();
 });
 
+// The Greenhouse page above has nothing to fill, so refusals are checked on a page that does.
+test('a fillable page answers only this extension and the expected URL', async () => {
+  const url = 'https://example.com/apply';
+  const { window, listeners, sent } = load({ url, body: '<form><label for="n">Nickname</label><input id="n"></form>' });
+  const send = (message, id = 'ext') => new Promise((resolve) => {
+    if (listeners[0](message, { id }, (response) => resolve(plain({ response }))) !== true) resolve({ declined: true });
+  });
+  const inject = { type: 'INJECT_ANSWERS', expectedUrl: url, payload: { Nickname: 'Sam' } };
+
+  assert.deepEqual(await send(inject, 'someone-else'), { declined: true });
+  assert.equal(window.document.getElementById('n').value, '');
+  const injected = await send(inject);
+  assert.deepEqual([injected.response.success, injected.response.filled, window.document.getElementById('n').value], [true, 1, 'Sam']);
+
+  assert.deepEqual(await send({ type: 'FILL_FORM', expectedUrl: `${url}?other=1` }), { declined: true });
+  assert.deepEqual(sent.filter((message) => message.type === 'GENERATE_ANSWERS'), []);
+  assert.deepEqual(await send({ type: 'FILL_FORM', expectedUrl: url }), { response: { success: false, error: 'Failed to generate answers' } });
+  assert.equal(sent.filter((message) => message.type === 'GENERATE_ANSWERS').length, 1);
+  window.close();
+});
+
 // Loads the files as separate classic scripts, as Chrome does, then injects them
 // again into the same world (lib/utils.js can do that to a tab).
 test('injecting the files a second time adds no second listener and keeps page state', () => {

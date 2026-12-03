@@ -10,6 +10,10 @@ const EXPECTED = JSON.parse(readFileSync(new URL('./fixtures/job-search-sources.
 
 globalThis.DOMParser = new JSDOM('').window.DOMParser;
 
+// Salaries are formatted with the host locale; pin it to the one the fixture was recorded in.
+const toLocaleString = Number.prototype.toLocaleString;
+Number.prototype.toLocaleString = function (locales, options) { return toLocaleString.call(this, locales ?? 'en-US', options); };
+
 const rss = (items) => `<?xml version="1.0"?><rss><channel>${items}</channel></rss>`;
 const item = (title, link) => `<item><title>${title}</title><link>${link}</link><pubDate>Tue, 01 Sep 2026 10:00:00 GMT</pubDate><description>Remote engineer work. Company: Hooli&lt;br/&gt;Location: Reno, NV&lt;br/&gt;&lt;b&gt;Salary:&lt;/b&gt; $100k - $120k&lt;br/&gt;</description></item>`;
 const job = { id: 1, title: 'Engineer', position: 'Engineer', jobTitle: 'Engineer', company_name: 'Acme', company: 'Acme', companyName: 'Acme', url: 'https://example.com/j/1', salary: '$90k - $110k', description: 'engineer', publication_date: '2026-09-01', created_at: 1756700000, date: '2026-09-01' };
@@ -61,16 +65,21 @@ function fakeFetch(requests, status = 200) {
   };
 }
 
-const chrome = {
+// LinkedIn goes through a tab message instead of fetch: record it, and refuse it on a failing run.
+const fakeChrome = (requests, status) => ({
   tabs: {
     query: async () => [{ id: 1 }],
-    sendMessage: async (_id, message) => ({ success: true, data: { included: [
-      { $type: 'x.Company', entityUrn: 'urn:c:1', name: 'Linked Co' },
-      { $type: 'x.JobPosting', entityUrn: 'urn:j:42', title: `Engineer (${message.payload.csrfToken})`, companyDetails: { company: 'urn:c:1' }, salary: '$70/hr' },
-    ] } }),
+    sendMessage: async (tabId, message) => {
+      requests.push({ tabId, message });
+      if (status !== 200) return { success: false, error: `LinkedIn responded ${status}` };
+      return { success: true, data: { included: [
+        { $type: 'x.Company', entityUrn: 'urn:c:1', name: 'Linked Co' },
+        { $type: 'x.JobPosting', entityUrn: 'urn:j:42', title: 'Engineer', companyDetails: { company: 'urn:c:1' }, salary: '$70/hr' },
+      ] } };
+    },
   },
   cookies: { get: async () => ({ value: '"ajax:1"' }) },
-};
+});
 
 async function collect() {
   const out = {
@@ -84,7 +93,7 @@ async function collect() {
       const requests = [];
       let result;
       try {
-        result = await jobSearch.searchJobs('engineer', { sources: [id], config: structuredClone(CONFIG), fetchImpl: fakeFetch(requests, status), chrome });
+        result = await jobSearch.searchJobs('engineer', { sources: [id], config: structuredClone(CONFIG), fetchImpl: fakeFetch(requests, status), chrome: fakeChrome(requests, status) });
       } catch (error) {
         result = { error: error.message };
       }

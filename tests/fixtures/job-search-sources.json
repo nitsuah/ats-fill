@@ -769,12 +769,23 @@
    }
   },
   "linkedin": {
-   "requests": [],
+   "requests": [
+    {
+     "tabId": 1,
+     "message": {
+      "type": "FETCH_LINKEDIN_JOBS",
+      "payload": {
+       "query": "engineer",
+       "csrfToken": "ajax:1"
+      }
+     }
+    }
+   ],
    "result": {
     "jobs": [
      {
       "id": "linkedin:42",
-      "title": "Engineer (ajax:1)",
+      "title": "Engineer",
       "company": "Linked Co",
       "location": "",
       "salary": "$70/hr",
@@ -1139,36 +1150,20 @@
    }
   },
   "linkedin": {
-   "requests": [],
+   "requests": [
+    {
+     "tabId": 1,
+     "message": {
+      "type": "FETCH_LINKEDIN_JOBS",
+      "payload": {
+       "query": "engineer",
+       "csrfToken": "ajax:1"
+      }
+     }
+    }
+   ],
    "result": {
-    "jobs": [
-     {
-      "id": "linkedin:42",
-      "title": "Engineer (ajax:1)",
-      "company": "Linked Co",
-      "location": "",
-      "salary": "$70/hr",
-      "remote": false,
-      "url": "https://www.linkedin.com/jobs/view/42/",
-      "atsLabel": "LinkedIn",
-      "source": "LinkedIn",
-      "employment_type": "",
-      "posted": "",
-      "tags": [],
-      "description": "",
-      "salary_min": 70,
-      "salary_max": 70,
-      "salary_interval": "hourly"
-     }
-    ],
-    "sources": [
-     {
-      "id": "linkedin",
-      "name": "LinkedIn",
-      "ok": true,
-      "count": 1
-     }
-    ]
+    "error": "All selected job sources are unavailable right now. Try again shortly."
    }
   },
   "hackajob": {
