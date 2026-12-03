@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
 import { fillForm } from '../lib/form-filler.js';
 import { fillForm as fillContentModuleForm } from '../content/form-filler.js';
-// test edit to trigger run 3
 
 function setupDom(html) {
   const dom = new JSDOM(html, { url: 'https://example.com/job' });
@@ -49,8 +48,8 @@ test('getFieldContextText: single input whose wrapper text is its only label sti
   const dom = setupDom(`
     <form>
       <div class="field-wrapper">
-        <label for="nickname">Nickname</label>
-        <input id="nickname" name="nickname" />
+        <span>Nickname</span>
+        <input id="q1" name="question_1" />
       </div>
     </form>
   `);
@@ -59,7 +58,7 @@ test('getFieldContextText: single input whose wrapper text is its only label sti
   const fieldMap = { nickname: 'nickname' };
   fillForm(answers, fieldMap, { highlight: false });
 
-  assert.equal(dom.window.document.getElementById('nickname').value, 'Sammy', 'Single input should be filled');
+  assert.equal(dom.window.document.getElementById('q1').value, 'Sammy', 'Single input should be filled');
   dom.window.close();
 });
 
@@ -68,10 +67,10 @@ test('getFieldContextText: radio group inside fieldset with legend still matches
     <form>
       <fieldset>
         <legend>Will you require sponsorship?</legend>
-        <input type="radio" name="sponsorship" id="sponsor-yes" value="yes" />
-        <label for="sponsor-yes">Yes</label>
-        <input type="radio" name="sponsorship" id="sponsor-no" value="no" />
-        <label for="sponsor-no">No</label>
+        <input type="radio" name="question_42" id="q42-yes" value="yes" />
+        <label for="q42-yes">Yes</label>
+        <input type="radio" name="question_42" id="q42-no" value="no" />
+        <label for="q42-no">No</label>
       </fieldset>
     </form>
   `);
@@ -80,8 +79,8 @@ test('getFieldContextText: radio group inside fieldset with legend still matches
   const fieldMap = { sponsorship: 'sponsorship' };
   fillForm(answers, fieldMap, { highlight: false });
 
-  assert.equal(dom.window.document.getElementById('sponsor-no').checked, true, 'Radio "No" should be selected');
-  assert.equal(dom.window.document.getElementById('sponsor-yes').checked, false, 'Radio "Yes" should not be selected');
+  assert.equal(dom.window.document.getElementById('q42-no').checked, true, 'Radio "No" should be selected');
+  assert.equal(dom.window.document.getElementById('q42-yes').checked, false, 'Radio "Yes" should not be selected');
   dom.window.close();
 });
 
@@ -111,8 +110,8 @@ test('content/form-filler.js: single input whose wrapper text is its only label 
   const dom = setupDom(`
     <form>
       <div class="field-wrapper">
-        <label for="nickname">Nickname</label>
-        <input id="nickname" name="nickname" />
+        <span>Nickname</span>
+        <input id="q1" name="question_1" />
       </div>
     </form>
   `);
@@ -121,7 +120,7 @@ test('content/form-filler.js: single input whose wrapper text is its only label 
   const fieldMap = { nickname: 'nickname' };
   fillContentModuleForm(answers, fieldMap, { highlight: false });
 
-  assert.equal(dom.window.document.getElementById('nickname').value, 'Sammy', 'Single input should be filled');
+  assert.equal(dom.window.document.getElementById('q1').value, 'Sammy', 'Single input should be filled');
   dom.window.close();
 });
 
@@ -130,10 +129,10 @@ test('content/form-filler.js: radio group inside fieldset with legend still matc
     <form>
       <fieldset>
         <legend>Will you require sponsorship?</legend>
-        <input type="radio" name="sponsorship" id="sponsor-yes" value="yes" />
-        <label for="sponsor-yes">Yes</label>
-        <input type="radio" name="sponsorship" id="sponsor-no" value="no" />
-        <label for="sponsor-no">No</label>
+        <input type="radio" name="question_42" id="q42-yes" value="yes" />
+        <label for="q42-yes">Yes</label>
+        <input type="radio" name="question_42" id="q42-no" value="no" />
+        <label for="q42-no">No</label>
       </fieldset>
     </form>
   `);
@@ -142,7 +141,30 @@ test('content/form-filler.js: radio group inside fieldset with legend still matc
   const fieldMap = { sponsorship: 'sponsorship' };
   fillContentModuleForm(answers, fieldMap, { highlight: false });
 
-  assert.equal(dom.window.document.getElementById('sponsor-no').checked, true, 'Radio "No" should be selected');
-  assert.equal(dom.window.document.getElementById('sponsor-yes').checked, false, 'Radio "Yes" should not be selected');
+  assert.equal(dom.window.document.getElementById('q42-no').checked, true, 'Radio "No" should be selected');
+  assert.equal(dom.window.document.getElementById('q42-yes').checked, false, 'Radio "Yes" should not be selected');
   dom.window.close();
 });
+
+for (const [label, fill] of [['lib', fillForm], ['content', fillContentModuleForm]]) {
+  test(`${label}: radio group with a follow-up input still matches on its legend`, () => {
+    const dom = setupDom(`
+      <form>
+        <fieldset>
+          <legend>Will you require sponsorship?</legend>
+          <input type="radio" name="question_42" id="q42-yes" value="yes" />
+          <label for="q42-yes">Yes</label>
+          <input type="radio" name="question_42" id="q42-no" value="no" />
+          <label for="q42-no">No</label>
+          <input id="q43" name="question_43" />
+        </fieldset>
+      </form>
+    `);
+
+    fill({ sponsorship: 'no' }, { sponsorship: 'sponsorship' }, { highlight: false });
+
+    assert.equal(dom.window.document.getElementById('q42-no').checked, true, 'Radio "No" should be selected');
+    assert.equal(dom.window.document.getElementById('q43').value, '', 'Follow-up input should stay empty');
+    dom.window.close();
+  });
+}

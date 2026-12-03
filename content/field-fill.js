@@ -184,6 +184,17 @@ function getAssociatedLabelText(el) {
   return el.closest('label')?.textContent || null;
 }
 
+/** The legend of a fieldset whose only choice group is el's, or null. */
+function getOwnGroupLegend(el, container) {
+  const isChoice = (node) => /^(radio|checkbox)$/i.test(node.getAttribute('type') || '');
+  if (!isChoice(el) || !el.name || container.tagName !== 'FIELDSET') return null;
+  const sharesFieldset = Array.from(container.querySelectorAll('input'))
+    .some((other) => isChoice(other) && other.name !== el.name);
+  if (sharesFieldset) return null;
+  const legend = container.querySelector(':scope > legend')?.textContent?.trim();
+  return legend && legend.length <= 300 ? legend : null;
+}
+
 function getFieldContextText(el) {
   const containers = [
     el.closest('fieldset'),
@@ -202,7 +213,12 @@ function getFieldContextText(el) {
       if ((type === 'radio' || type === 'checkbox') && other.name && other.name === el.name && other.name !== '') return false;
       return true;
     });
-    if (hasOtherControl) continue;
+    if (hasOtherControl) {
+      // A radio/checkbox group with a follow-up input still owns its legend.
+      const legend = getOwnGroupLegend(el, container);
+      if (legend) return legend;
+      continue;
+    }
 
     const text = container.innerText?.trim();
     if (text && text.length <= 300) return text;
