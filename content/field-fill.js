@@ -194,6 +194,16 @@ function getFieldContextText(el) {
   ].filter(Boolean);
 
   for (const container of containers) {
+    // Skip container if it holds another form control that is not part of el
+    const hasOtherControl = Array.from(container.querySelectorAll('input, select, textarea')).some((other) => {
+      if (other === el) return false;
+      const type = (other.getAttribute('type') || '').toLowerCase();
+      if (type === 'hidden' || type === 'submit' || type === 'button' || type === 'reset' || type === 'file') return false;
+      if ((type === 'radio' || type === 'checkbox') && other.name && other.name === el.name && other.name !== '') return false;
+      return true;
+    });
+    if (hasOtherControl) continue;
+
     const text = container.innerText?.trim();
     if (text && text.length <= 300) return text;
   }
