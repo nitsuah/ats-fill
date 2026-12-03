@@ -100,7 +100,7 @@ function getDraftFieldKey(el) {
     el.getAttribute('aria-label'),
     el.getAttribute('data-label'),
     getAssociatedLabelText(el),
-    getFieldContextText(el),
+    getDraftFieldContextText(el),
   ].filter(Boolean).join(' | '));
 
   if (type === 'radio' || type === 'checkbox') {

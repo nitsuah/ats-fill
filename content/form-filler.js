@@ -185,6 +185,24 @@ function getFieldContextText(el) {
   return null;
 }
 
+/** Draft keys use the unscoped context text, so already-saved drafts keep restoring. */
+function getDraftFieldContextText(el) {
+  const containers = [
+    el.closest('fieldset'),
+    el.closest('[role="radiogroup"]'),
+    el.closest('[role="group"]'),
+    el.closest('section'),
+    el.parentElement,
+  ].filter(Boolean);
+
+  for (const container of containers) {
+    const text = container.innerText?.trim();
+    if (text && text.length <= 300) return text;
+  }
+
+  return null;
+}
+
 export function setFieldValue(el, value) {
   const tag = el.tagName.toLowerCase();
   const type = (el.getAttribute('type') || '').toLowerCase();
@@ -503,7 +521,7 @@ export function getDraftFieldKey(el) {
     el.getAttribute('aria-label'),
     el.getAttribute('data-label'),
     getAssociatedLabelText(el),
-    getFieldContextText(el),
+    getDraftFieldContextText(el),
   ].filter(Boolean).join(' | '));
 
   if (type === 'radio' || type === 'checkbox') {
