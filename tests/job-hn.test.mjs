@@ -224,3 +224,30 @@ test('normalizeHnComment — the location stops at the end of the first paragrap
   assert.equal(job.location, 'NYC');
   assert.equal(job.description, 'BigTech | Staff Engineer | NYC We are hiring. Apply now!');
 });
+
+test('normalizeHnComment — a blank first paragraph is skipped', () => {
+  const job = normalizeHnComment({ objectID: '1', comment_text: '<p>&nbsp;</p><p>Acme | Engineer | NYC', created_at: 1704067200 });
+  assert.deepEqual([job.company, job.title, job.location], ['Acme', 'Engineer', 'NYC']);
+});
+
+test('fetchHnHiring — reuses the thread for 60 minutes, then looks it up again', async (t) => {
+  const urls = [];
+  const doFetch = async (url) => {
+    urls.push(url);
+    const thread = url.includes('search_by_date');
+    return { ok: true, json: async () => ({ hits: thread ? [{ objectID: `t${urls.length}`, created_at_i: 1 }] : [] }) };
+  };
+  const start = Date.now() + 10 * 3600_000; // past any thread an earlier test cached
+  const now = t.mock.method(Date, 'now', () => start);
+  await fetchHnHiring('', doFetch);
+  assert.equal(urls.length, 2, 'thread lookup, then comments');
+  now.mock.mockImplementation(() => start + 59 * 60_000);
+  await fetchHnHiring('', doFetch);
+  assert.equal(urls.length, 3, 'cached: comments only');
+  assert.match(urls[2], /story_t1&/);
+  now.mock.mockImplementation(() => start + 61 * 60_000);
+  await fetchHnHiring('', doFetch);
+  assert.equal(urls.length, 5, 'expired: thread lookup again');
+  assert.match(urls[3], /search_by_date/);
+  assert.match(urls[4], /story_t4&/);
+});
