@@ -81,7 +81,6 @@ test('normalizeHnComment — colon at start treated as invalid, falls back to fi
     created_at: 1704067200,
   };
   const job = normalizeHnComment(raw);
-  // Debug: log actual values
   console.log('DEBUG colon-at-start:', JSON.stringify(job, null, 2));
   // The actual behavior: title includes the leading colon because colon at index 0 is not treated as separator
   assert.deepEqual(job, {
@@ -132,8 +131,6 @@ test('normalizeHnComment — multiline falls back to first line', () => {
     created_at: 1704067200,
   };
   const job = normalizeHnComment(raw);
-  // Debug: log actual values
-  console.log('DEBUG multiline:', JSON.stringify(job, null, 2));
   assert.deepEqual(job, {
     id: 'hn:333',
     title: 'First line',
@@ -219,4 +216,11 @@ test('fetchHnHiring — caches thread, calls comments with query, normalizes res
     description: 'Co | Role | Loc',
     salary: '',
   });
+});
+test('normalizeHnComment — the location stops at the end of the first paragraph', () => {
+  const job = normalizeHnComment({ objectID: '999', comment_text: 'BigTech | Staff Engineer | NYC<p>We are hiring. Apply now!', created_at: 1704067200 });
+  assert.equal(job.company, 'BigTech');
+  assert.equal(job.title, 'Staff Engineer');
+  assert.equal(job.location, 'NYC');
+  assert.equal(job.description, 'BigTech | Staff Engineer | NYC We are hiring. Apply now!');
 });
