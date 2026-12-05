@@ -10,13 +10,32 @@ import { expandedTrackerIds, trackerViewState } from '../popup/tracker/tracker-s
 // Characterization of tracker board and card rendering. The fixture was recorded
 // from tracker-ui.js before the card code moved out of it. Each HTML string is
 // pinned by hash, next to a readable outline of what it shows.
-// The tests share the module's expand/collapse state, so their order matters.
+// tracker-ui.js keeps lane and bubble state private, and the board test starts
+// from what the lane test leaves behind, so those two run in file order.
+// Exported state is reset before each test.
 
 // Pin locale and time zone for the pay and "updated" text.
 const numberToLocale = Number.prototype.toLocaleString;
 const dateToLocale = Date.prototype.toLocaleString;
 Number.prototype.toLocaleString = function () { return numberToLocale.call(this, 'en-US'); };
 Date.prototype.toLocaleString = function (_locales, options) { return dateToLocale.call(this, 'en-US', { ...options, timeZone: 'UTC' }); };
+
+const globalsBefore = ['window', 'document', 'chrome'].map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]);
+const viewStateBefore = { ...trackerViewState };
+
+test.beforeEach(() => {
+  Object.assign(trackerViewState, viewStateBefore);
+  expandedTrackerIds.clear();
+});
+
+test.after(() => {
+  Number.prototype.toLocaleString = numberToLocale;
+  Date.prototype.toLocaleString = dateToLocale;
+  for (const [name, descriptor] of globalsBefore) {
+    if (descriptor) Object.defineProperty(globalThis, name, descriptor);
+    else delete globalThis[name];
+  }
+});
 
 const EXPECTED = JSON.parse(readFileSync(new URL('./fixtures/tracker-ui.json', import.meta.url), 'utf8'));
 
@@ -131,7 +150,7 @@ test('cards render the same markup', () => {
 });
 
 test('a saved patch refreshes the card summary', () => {
-  ui.syncTrackerCardSummary(null);
+  assert.doesNotThrow(() => ui.syncTrackerCardSummary(null));
   const doc = useDom(ui.renderTrackerCard(CARD_APPS[2]));
   const card = doc.querySelector('.tracker-card');
   const patches = [

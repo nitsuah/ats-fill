@@ -42,7 +42,6 @@ const VERDICT_EMOJI = {
   no: '❌',
   research: '🔍',
 };
-const VERDICT_CYCLE = ['strong_yes', 'lean_yes', 'neutral', 'lean_no', 'no', 'research'];
 
 export function getVerdictEmoji(value = '') {
   return VERDICT_EMOJI[String(value || '').trim()] || '➖';

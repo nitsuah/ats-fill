@@ -172,12 +172,6 @@ export function syncTrackerCardSummary(card, patch = {}) {
 
   const company = patch.company || 'Unknown company';
   const title = patch.title || 'Untitled role';
-  const summaryMeta = [
-    patch.location || 'Unknown',
-    patch.employment_type || 'Full-time',
-    patch.remote ? 'Remote' : 'On-site',
-  ].filter(Boolean).join(' · ');
-  const summaryNote = getVerdictLabel(patch.verdict) || patch.scorecard || (patch.description ? 'Description cached' : 'Click to edit');
 
   const statusSelect = card.querySelector('.tracker-card-header .tracker-status-select');
   if (statusSelect) {
