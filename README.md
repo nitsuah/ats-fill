@@ -58,7 +58,7 @@ ats-fill/
 │   ├── ats/               # ATS-specific popup helpers
 │   ├── forms/             # Answer preview, memory, form handling
 │   ├── search/            # Job search panel
-│   ├── tracker/           # Tracker state, UI, handlers, CSV, metadata
+│   ├── tracker/           # Tracker state, board, cards, handlers, CSV, metadata
 │   └── ux/                # Navigation, profile, consent, a11y, interview prep
 ├── screenshots/           # README gallery assets
 ├── content/               # Content scripts — run on job pages

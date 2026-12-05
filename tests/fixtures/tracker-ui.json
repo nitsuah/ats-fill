@@ -1,0 +1,3228 @@
+{
+ "exports": [
+  "areAllBubblesExpanded",
+  "clearFinalStageBubbleSelections",
+  "filterTrackerApplications",
+  "getTrackerLaneCount",
+  "hasActiveTrackerFilters",
+  "renderTracker",
+  "renderTrackerCard",
+  "renderTrackerLane",
+  "selectFinalStageBubble",
+  "setBubblesExpanded",
+  "sortTrackerApplications",
+  "syncTrackerCardSummary",
+  "syncTrackerFilterUi",
+  "syncTrackerSortUi",
+  "toggleFinalDockLane",
+  "toggleFinalStageBubbleSelection",
+  "toggleFinalStageGroup",
+  "togglePrimaryLaneCollapse"
+ ],
+ "sort": [
+  {
+   "smart": [
+    "2",
+    "3",
+    "1",
+    "5",
+    "4",
+    "7",
+    "6"
+   ],
+   "pay_desc": [
+    "2",
+    "3",
+    "1",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "submitted_desc": [
+    "2",
+    "3",
+    "1",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "updated_desc": [
+    "3",
+    "1",
+    "2",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "default": [
+    "2",
+    "3",
+    "1",
+    "5",
+    "4",
+    "7",
+    "6"
+   ]
+  },
+  [],
+  7
+ ],
+ "controls": [
+  [
+   true,
+   "<button id=\"tracker-scope-toggle\" class=\"is-active\" aria-pressed=\"true\" title=\"Showing only active pipeline items.\">Active</button>",
+   "pay_desc"
+  ],
+  [
+   false,
+   "<button id=\"tracker-scope-toggle\" class=\"\" aria-pressed=\"false\" title=\"Showing every tracked application.\">All</button>",
+   "smart"
+  ],
+  [
+   true,
+   "<button id=\"tracker-scope-toggle\" class=\"\" aria-pressed=\"false\" title=\"Showing every tracked application.\">All</button>",
+   "smart"
+  ]
+ ],
+ "card blank": {
+  "hash": "003db0a49c148a164a6e7760f91b4523a909c3d70bff1d8081a183a11fade502",
+  "card": [
+   "tracker-card",
+   "blank",
+   "drafted",
+   ""
+  ],
+  "selected": [
+   [
+    "status",
+    "drafted"
+   ],
+   [
+    "location_select",
+    "United States"
+   ],
+   [
+    "employment_type",
+    "Full-time"
+   ],
+   [
+    "verdict",
+    "neutral"
+   ],
+   [
+    "scorecard_select",
+    ""
+   ]
+  ],
+  "inputs": [
+   [
+    "company",
+    "",
+    "tracker-field-company"
+   ],
+   [
+    "title",
+    "",
+    "tracker-field-title"
+   ],
+   [
+    "location_other",
+    "",
+    "tracker-location-other hidden"
+   ],
+   [
+    "remote",
+    "",
+    ""
+   ],
+   [
+    "pay_min",
+    "",
+    ""
+   ],
+   [
+    "min",
+    "0",
+    "pay-slider"
+   ],
+   [
+    "pay_max",
+    "",
+    ""
+   ],
+   [
+    "max",
+    "0",
+    "pay-slider"
+   ],
+   [
+    "scorecard_other",
+    "",
+    "tracker-scorecard-other hidden"
+   ],
+   [
+    "url",
+    "",
+    "tracker-field-url"
+   ],
+   [
+    "date",
+    "",
+    "tracker-card-date-input"
+   ],
+   [
+    "readonly",
+    "recently",
+    ""
+   ],
+   [
+    "description",
+    "",
+    "tracker-field-description"
+   ]
+  ],
+  "summary": {
+   "title": "Unknown company",
+   "role": "Untitled role",
+   "tone": "drafted",
+   "dates": [
+    [
+     "tracker-card-meta-row tracker-card-meta-submitted hidden",
+     "Submitted: —"
+    ],
+    [
+     "tracker-card-meta-row tracker-card-meta-updated",
+     "Updated: recently"
+    ]
+   ],
+   "details": [
+    [
+     "tracker-summary-salary hidden",
+     null,
+     null,
+     ""
+    ],
+    [
+     "meta-emoji meta-flag",
+     "Location not set",
+     null,
+     ""
+    ],
+    [
+     "meta-tag",
+     "On-site",
+     null,
+     "Onsite"
+    ],
+    [
+     "tracker-summary-sentiment tracker-sentiment-interactive",
+     "Sentiment: Neutral / maybe (click to change)",
+     "neutral",
+     "➖"
+    ],
+    [
+     "tracker-score-stars tracker-score-interactive",
+     "Not scored (click to set)",
+     null,
+     "★★★★★"
+    ]
+   ],
+   "filled": 0
+  }
+ },
+ "card hostile": {
+  "hash": "80653aa9dbcb084a1b1f202ef146fdcd30d5875383a35be9d8f9313a8f8d5f2a",
+  "card": [
+   "tracker-card",
+   "hostile",
+   "drafted",
+   ""
+  ],
+  "selected": [
+   [
+    "status",
+    "drafted"
+   ],
+   [
+    "location_select",
+    "other"
+   ],
+   [
+    "employment_type",
+    "Full-time"
+   ],
+   [
+    "verdict",
+    "neutral"
+   ],
+   [
+    "scorecard_select",
+    "other"
+   ]
+  ],
+  "inputs": [
+   [
+    "company",
+    "<b>\"A&B's\"</b>",
+    "tracker-field-company"
+   ],
+   [
+    "title",
+    "<script>",
+    "tracker-field-title"
+   ],
+   [
+    "location_other",
+    "\"quoted\" place",
+    "tracker-location-other"
+   ],
+   [
+    "remote",
+    "",
+    ""
+   ],
+   [
+    "pay_min",
+    "",
+    ""
+   ],
+   [
+    "min",
+    "0",
+    "pay-slider"
+   ],
+   [
+    "pay_max",
+    "",
+    ""
+   ],
+   [
+    "max",
+    "0",
+    "pay-slider"
+   ],
+   [
+    "scorecard_other",
+    "a \"b\" <c>",
+    "tracker-scorecard-other"
+   ],
+   [
+    "url",
+    "https://x.test/?a=\"1\"&b=2",
+    "tracker-field-url"
+   ],
+   [
+    "date",
+    "",
+    "tracker-card-date-input"
+   ],
+   [
+    "readonly",
+    "recently",
+    ""
+   ],
+   [
+    "description",
+    "</textarea><i>",
+    "tracker-field-description"
+   ]
+  ],
+  "summary": {
+   "title": "<a class=\"tracker-summary-title-link\" href=\"https://x.test/?a=&quot;1&quot;&amp;b=2\" target=\"_blank\" rel=\"noopener\">&lt;b&gt;\"A&amp;B's\"&lt;/b&gt;</a>",
+   "role": "<script>",
+   "tone": "drafted",
+   "dates": [
+    [
+     "tracker-card-meta-row tracker-card-meta-submitted hidden",
+     "Submitted: —"
+    ],
+    [
+     "tracker-card-meta-row tracker-card-meta-updated",
+     "Updated: recently"
+    ]
+   ],
+   "details": [
+    [
+     "tracker-summary-salary hidden",
+     null,
+     null,
+     ""
+    ],
+    [
+     "meta-emoji meta-flag",
+     "\"quoted\" place",
+     null,
+     ""
+    ],
+    [
+     "meta-tag",
+     "On-site",
+     null,
+     "Onsite"
+    ],
+    [
+     "tracker-summary-sentiment tracker-sentiment-interactive",
+     "Sentiment: odd\"value (click to change)",
+     "odd\"value",
+     "➖"
+    ],
+    [
+     "tracker-score-stars tracker-score-interactive",
+     "Not scored (click to set)",
+     null,
+     "★★★★★"
+    ]
+   ],
+   "filled": 0
+  }
+ },
+ "card full": {
+  "hash": "46ad956ce3824dc90b6009c0422a82c768519105776bb1155f0fa1c858f824a0",
+  "card": [
+   "tracker-card",
+   "full",
+   "submitted",
+   "3"
+  ],
+  "selected": [
+   [
+    "status",
+    "submitted"
+   ],
+   [
+    "location_select",
+    "Texas"
+   ],
+   [
+    "employment_type",
+    "Full-time"
+   ],
+   [
+    "verdict",
+    "strong_yes"
+   ],
+   [
+    "scorecard_select",
+    "4"
+   ]
+  ],
+  "inputs": [
+   [
+    "company",
+    "Co full",
+    "tracker-field-company"
+   ],
+   [
+    "title",
+    "Role full",
+    "tracker-field-title"
+   ],
+   [
+    "location_other",
+    "",
+    "tracker-location-other hidden"
+   ],
+   [
+    "remote",
+    "",
+    ""
+   ],
+   [
+    "pay_min",
+    "120000",
+    ""
+   ],
+   [
+    "min",
+    "120000",
+    "pay-slider"
+   ],
+   [
+    "pay_max",
+    "150001",
+    ""
+   ],
+   [
+    "max",
+    "150001",
+    "pay-slider"
+   ],
+   [
+    "scorecard_other",
+    "",
+    "tracker-scorecard-other hidden"
+   ],
+   [
+    "url",
+    "https://x.test/job",
+    "tracker-field-url"
+   ],
+   [
+    "date",
+    "2026-03-04",
+    "tracker-card-date-input"
+   ],
+   [
+    "readonly",
+    "Mar 5, 2:30 PM",
+    ""
+   ],
+   [
+    "description",
+    "",
+    "tracker-field-description"
+   ]
+  ],
+  "summary": {
+   "title": "<a class=\"tracker-summary-title-link\" href=\"https://x.test/job\" target=\"_blank\" rel=\"noopener\">Co full</a>",
+   "role": "Role full",
+   "tone": "submitted",
+   "dates": [
+    [
+     "tracker-card-meta-row tracker-card-meta-submitted",
+     "Submitted: 2026-03-04"
+    ],
+    [
+     "tracker-card-meta-row tracker-card-meta-updated hidden",
+     "Updated: Mar 5, 2:30 PM"
+    ]
+   ],
+   "details": [
+    [
+     "tracker-summary-salary",
+     null,
+     null,
+     "$120,000 - $150,001"
+    ],
+    [
+     "meta-emoji meta-flag",
+     "Texas",
+     null,
+     ""
+    ],
+    [
+     "meta-tag",
+     "Remote / WFH",
+     null,
+     "Remote"
+    ],
+    [
+     "tracker-summary-sentiment tracker-sentiment-interactive",
+     "Sentiment: Strong yes (click to change)",
+     "strong_yes",
+     "🔥"
+    ],
+    [
+     "tracker-score-stars tracker-score-interactive",
+     "Score: 4/5 (click to set)",
+     null,
+     "★★★★★"
+    ]
+   ],
+   "filled": 4
+  }
+ },
+ "card full expanded": {
+  "hash": "783ad1448265aa5198940c977759c6a779d44c2092bfe7463b785d19f0f2f2f4",
+  "card": [
+   "tracker-card expanded",
+   "full",
+   "submitted",
+   "3"
+  ],
+  "selected": [
+   [
+    "status",
+    "submitted"
+   ],
+   [
+    "location_select",
+    "Texas"
+   ],
+   [
+    "employment_type",
+    "Full-time"
+   ],
+   [
+    "verdict",
+    "strong_yes"
+   ],
+   [
+    "scorecard_select",
+    "4"
+   ]
+  ],
+  "inputs": [
+   [
+    "company",
+    "Co full",
+    "tracker-field-company"
+   ],
+   [
+    "title",
+    "Role full",
+    "tracker-field-title"
+   ],
+   [
+    "location_other",
+    "",
+    "tracker-location-other hidden"
+   ],
+   [
+    "remote",
+    "",
+    ""
+   ],
+   [
+    "pay_min",
+    "120000",
+    ""
+   ],
+   [
+    "min",
+    "120000",
+    "pay-slider"
+   ],
+   [
+    "pay_max",
+    "150001",
+    ""
+   ],
+   [
+    "max",
+    "150001",
+    "pay-slider"
+   ],
+   [
+    "scorecard_other",
+    "",
+    "tracker-scorecard-other hidden"
+   ],
+   [
+    "url",
+    "https://x.test/job",
+    "tracker-field-url"
+   ],
+   [
+    "date",
+    "2026-03-04",
+    "tracker-card-date-input"
+   ],
+   [
+    "readonly",
+    "Mar 5, 2:30 PM",
+    ""
+   ],
+   [
+    "description",
+    "",
+    "tracker-field-description"
+   ]
+  ],
+  "summary": {
+   "title": "<a class=\"tracker-summary-title-link\" href=\"https://x.test/job\" target=\"_blank\" rel=\"noopener\">Co full</a>",
+   "role": "Role full",
+   "tone": "submitted",
+   "dates": [
+    [
+     "tracker-card-meta-row tracker-card-meta-submitted",
+     "Submitted: 2026-03-04"
+    ],
+    [
+     "tracker-card-meta-row tracker-card-meta-updated hidden",
+     "Updated: Mar 5, 2:30 PM"
+    ]
+   ],
+   "details": [
+    [
+     "tracker-summary-salary",
+     null,
+     null,
+     "$120,000 - $150,001"
+    ],
+    [
+     "meta-emoji meta-flag",
+     "Texas",
+     null,
+     ""
+    ],
+    [
+     "meta-tag",
+     "Remote / WFH",
+     null,
+     "Remote"
+    ],
+    [
+     "tracker-summary-sentiment tracker-sentiment-interactive",
+     "Sentiment: Strong yes (click to change)",
+     "strong_yes",
+     "🔥"
+    ],
+    [
+     "tracker-score-stars tracker-score-interactive",
+     "Score: 4/5 (click to set)",
+     null,
+     "★★★★★"
+    ]
+   ],
+   "filled": 4
+  }
+ },
+ "card intern": {
+  "hash": "e43495fb6d7a5806e8e68295e5f4eed3073718cce430abc0eef4742e717a4037",
+  "card": [
+   "tracker-card",
+   "intern",
+   "filled",
+   ""
+  ],
+  "selected": [
+   [
+    "status",
+    "filled"
+   ],
+   [
+    "location_select",
+    "Canada"
+   ],
+   [
+    "employment_type",
+    "Internship"
+   ],
+   [
+    "verdict",
+    "lean_yes"
+   ],
+   [
+    "scorecard_select",
+    "0"
+   ]
+  ],
+  "inputs": [
+   [
+    "company",
+    "Co intern",
+    "tracker-field-company"
+   ],
+   [
+    "title",
+    "Role intern",
+    "tracker-field-title"
+   ],
+   [
+    "location_other",
+    "",
+    "tracker-location-other hidden"
+   ],
+   [
+    "remote",
+    "",
+    ""
+   ],
+   [
+    "pay_min",
+    "600000",
+    ""
+   ],
+   [
+    "min",
+    "500000",
+    "pay-slider"
+   ],
+   [
+    "pay_max",
+    "600000",
+    ""
+   ],
+   [
+    "max",
+    "500000",
+    "pay-slider"
+   ],
+   [
+    "scorecard_other",
+    "",
+    "tracker-scorecard-other hidden"
+   ],
+   [
+    "url",
+    "",
+    "tracker-field-url"
+   ],
+   [
+    "date",
+    "",
+    "tracker-card-date-input"
+   ],
+   [
+    "readonly",
+    "recently",
+    ""
+   ],
+   [
+    "description",
+    "snippet",
+    "tracker-field-description"
+   ]
+  ],
+  "summary": {
+   "title": "Co intern",
+   "role": "Role intern",
+   "tone": "filled",
+   "dates": [
+    [
+     "tracker-card-meta-row tracker-card-meta-submitted hidden",
+     "Submitted: —"
+    ],
+    [
+     "tracker-card-meta-row tracker-card-meta-updated",
+     "Updated: recently"
+    ]
+   ],
+   "details": [
+    [
+     "tracker-summary-salary",
+     null,
+     null,
+     "$600,000 - $600,000"
+    ],
+    [
+     "meta-emoji meta-flag",
+     "Canada",
+     null,
+     ""
+    ],
+    [
+     "meta-tag",
+     "On-site",
+     null,
+     "Onsite"
+    ],
+    [
+     "meta-tag",
+     "Type: Internship",
+     null,
+     "Internship"
+    ],
+    [
+     "tracker-summary-sentiment tracker-sentiment-interactive",
+     "Sentiment: Lean yes (click to change)",
+     "lean_yes",
+     "👍"
+    ],
+    [
+     "tracker-score-stars tracker-score-interactive is-zero",
+     "Score: ZERO stars (click to set)",
+     null,
+     "★★★★★"
+    ]
+   ],
+   "filled": 0
+  }
+ },
+ "card contract": {
+  "hash": "3cc9a931c979aab39097ebc75806693ba017fdf0b79b9a6f1290932d64599325",
+  "card": [
+   "tracker-card",
+   "contract",
+   "pending",
+   ""
+  ],
+  "selected": [
+   [
+    "status",
+    "pending"
+   ],
+   [
+    "location_select",
+    "other"
+   ],
+   [
+    "employment_type",
+    "Contract"
+   ],
+   [
+    "verdict",
+    "neutral"
+   ],
+   [
+    "scorecard_select",
+    "4"
+   ]
+  ],
+  "inputs": [
+   [
+    "company",
+    "Co contract",
+    "tracker-field-company"
+   ],
+   [
+    "title",
+    "Role contract",
+    "tracker-field-title"
+   ],
+   [
+    "location_other",
+    "Remote - EU",
+    "tracker-location-other"
+   ],
+   [
+    "remote",
+    "",
+    ""
+   ],
+   [
+    "pay_min",
+    "",
+    ""
+   ],
+   [
+    "min",
+    "0",
+    "pay-slider"
+   ],
+   [
+    "pay_max",
+    "90000",
+    ""
+   ],
+   [
+    "max",
+    "90000",
+    "pay-slider"
+   ],
+   [
+    "scorecard_other",
+    "",
+    "tracker-scorecard-other hidden"
+   ],
+   [
+    "url",
+    "",
+    "tracker-field-url"
+   ],
+   [
+    "date",
+    "",
+    "tracker-card-date-input"
+   ],
+   [
+    "readonly",
+    "recently",
+    ""
+   ],
+   [
+    "description",
+    "",
+    "tracker-field-description"
+   ]
+  ],
+  "summary": {
+   "title": "Co contract",
+   "role": "Role contract",
+   "tone": "pending",
+   "dates": [
+    [
+     "tracker-card-meta-row tracker-card-meta-submitted hidden",
+     "Submitted: —"
+    ],
+    [
+     "tracker-card-meta-row tracker-card-meta-updated",
+     "Updated: recently"
+    ]
+   ],
+   "details": [
+    [
+     "tracker-summary-salary",
+     null,
+     null,
+     "$90,000"
+    ],
+    [
+     "meta-emoji meta-flag",
+     "Remote - EU",
+     null,
+     ""
+    ],
+    [
+     "meta-tag",
+     "On-site",
+     null,
+     "Onsite"
+    ],
+    [
+     "meta-tag",
+     "Type: Contract",
+     null,
+     "Contract"
+    ],
+    [
+     "tracker-summary-sentiment tracker-sentiment-interactive",
+     "Sentiment: Neutral / maybe (click to change)",
+     "neutral",
+     "➖"
+    ],
+    [
+     "tracker-score-stars tracker-score-interactive",
+     "Score: 7/10 (click to set)",
+     null,
+     "★★★★★"
+    ]
+   ],
+   "filled": 4
+  }
+ },
+ "card part": {
+  "hash": "dba8e608f1de5315009958caab578038fd2dd2e99fff6e68ca453fb8c1bc4da1",
+  "card": [
+   "tracker-card",
+   "part",
+   "interview",
+   ""
+  ],
+  "selected": [
+   [
+    "status",
+    "interview"
+   ],
+   [
+    "location_select",
+    "other"
+   ],
+   [
+    "employment_type",
+    "Part-time"
+   ],
+   [
+    "verdict",
+    "lean_no"
+   ],
+   [
+    "scorecard_select",
+    "3"
+   ]
+  ],
+  "inputs": [
+   [
+    "company",
+    "Co part",
+    "tracker-field-company"
+   ],
+   [
+    "title",
+    "Role part",
+    "tracker-field-title"
+   ],
+   [
+    "location_other",
+    "Unknown",
+    "tracker-location-other"
+   ],
+   [
+    "remote",
+    "",
+    ""
+   ],
+   [
+    "pay_min",
+    "80000",
+    ""
+   ],
+   [
+    "min",
+    "80000",
+    "pay-slider"
+   ],
+   [
+    "pay_max",
+    "100000",
+    ""
+   ],
+   [
+    "max",
+    "100000",
+    "pay-slider"
+   ],
+   [
+    "scorecard_other",
+    "",
+    "tracker-scorecard-other hidden"
+   ],
+   [
+    "url",
+    "",
+    "tracker-field-url"
+   ],
+   [
+    "date",
+    "",
+    "tracker-card-date-input"
+   ],
+   [
+    "readonly",
+    "recently",
+    ""
+   ],
+   [
+    "description",
+    "",
+    "tracker-field-description"
+   ]
+  ],
+  "summary": {
+   "title": "Co part",
+   "role": "Role part",
+   "tone": "interview",
+   "dates": [
+    [
+     "tracker-card-meta-row tracker-card-meta-submitted",
+     "Submitted: —"
+    ],
+    [
+     "tracker-card-meta-row tracker-card-meta-updated hidden",
+     "Updated: recently"
+    ]
+   ],
+   "details": [
+    [
+     "tracker-summary-salary",
+     null,
+     null,
+     "$80,000 - $100,000"
+    ],
+    [
+     "meta-emoji meta-flag",
+     "Location not set",
+     null,
+     ""
+    ],
+    [
+     "meta-tag",
+     "On-site",
+     null,
+     "Onsite"
+    ],
+    [
+     "meta-tag",
+     "Type: Part-time",
+     null,
+     "Part-time"
+    ],
+    [
+     "tracker-summary-sentiment tracker-sentiment-interactive",
+     "Sentiment: Lean no (click to change)",
+     "lean_no",
+     "👎"
+    ],
+    [
+     "tracker-score-stars tracker-score-interactive",
+     "Score: 3 (click to set)",
+     null,
+     "★★★★★"
+    ]
+   ],
+   "filled": 3
+  }
+ },
+ "card temp": {
+  "hash": "e9b56328d9546c538bb7dd3e68d87389f95b215b65e1f32c7b15ca6085487cdd",
+  "card": [
+   "tracker-card",
+   "temp",
+   "offer",
+   ""
+  ],
+  "selected": [
+   [
+    "status",
+    "offer"
+   ],
+   [
+    "location_select",
+    "United States"
+   ],
+   [
+    "employment_type",
+    "Temporary"
+   ],
+   [
+    "verdict",
+    "no"
+   ],
+   [
+    "scorecard_select",
+    "5"
+   ]
+  ],
+  "inputs": [
+   [
+    "company",
+    "Co temp",
+    "tracker-field-company"
+   ],
+   [
+    "title",
+    "Role temp",
+    "tracker-field-title"
+   ],
+   [
+    "location_other",
+    "",
+    "tracker-location-other hidden"
+   ],
+   [
+    "remote",
+    "",
+    ""
+   ],
+   [
+    "pay_min",
+    "95000",
+    ""
+   ],
+   [
+    "min",
+    "95000",
+    "pay-slider"
+   ],
+   [
+    "pay_max",
+    "95000",
+    ""
+   ],
+   [
+    "max",
+    "95000",
+    "pay-slider"
+   ],
+   [
+    "scorecard_other",
+    "",
+    "tracker-scorecard-other hidden"
+   ],
+   [
+    "url",
+    "",
+    "tracker-field-url"
+   ],
+   [
+    "date",
+    "",
+    "tracker-card-date-input"
+   ],
+   [
+    "readonly",
+    "recently",
+    ""
+   ],
+   [
+    "description",
+    "",
+    "tracker-field-description"
+   ]
+  ],
+  "summary": {
+   "title": "Co temp",
+   "role": "Role temp",
+   "tone": "offer",
+   "dates": [
+    [
+     "tracker-card-meta-row tracker-card-meta-submitted",
+     "Submitted: —"
+    ],
+    [
+     "tracker-card-meta-row tracker-card-meta-updated hidden",
+     "Updated: recently"
+    ]
+   ],
+   "details": [
+    [
+     "tracker-summary-salary",
+     null,
+     null,
+     "$95,000 - $95,000"
+    ],
+    [
+     "meta-emoji meta-flag",
+     "United States",
+     null,
+     ""
+    ],
+    [
+     "meta-tag",
+     "On-site",
+     null,
+     "Onsite"
+    ],
+    [
+     "meta-tag",
+     "Type: Temporary",
+     null,
+     "Temporary"
+    ],
+    [
+     "tracker-summary-sentiment tracker-sentiment-interactive",
+     "Sentiment: No, not a fit (click to change)",
+     "no",
+     "❌"
+    ],
+    [
+     "tracker-score-stars tracker-score-interactive",
+     "Score: 8 (click to set)",
+     null,
+     "★★★★★"
+    ]
+   ],
+   "filled": 5
+  }
+ },
+ "card text": {
+  "hash": "af4264ad3c6245bda67b723c31ab5f6e1f95dc64060d08379946f896eb0b848b",
+  "card": [
+   "tracker-card",
+   "text",
+   "rejected",
+   ""
+  ],
+  "selected": [
+   [
+    "status",
+    "rejected"
+   ],
+   [
+    "location_select",
+    "other"
+   ],
+   [
+    "employment_type",
+    "Full-time"
+   ],
+   [
+    "verdict",
+    "research"
+   ],
+   [
+    "scorecard_select",
+    "other"
+   ]
+  ],
+  "inputs": [
+   [
+    "company",
+    "Co text",
+    "tracker-field-company"
+   ],
+   [
+    "title",
+    "Role text",
+    "tracker-field-title"
+   ],
+   [
+    "location_other",
+    "Anywhere",
+    "tracker-location-other"
+   ],
+   [
+    "remote",
+    "",
+    ""
+   ],
+   [
+    "pay_min",
+    "",
+    ""
+   ],
+   [
+    "min",
+    "0",
+    "pay-slider"
+   ],
+   [
+    "pay_max",
+    "",
+    ""
+   ],
+   [
+    "max",
+    "0",
+    "pay-slider"
+   ],
+   [
+    "scorecard_other",
+    "great team",
+    "tracker-scorecard-other"
+   ],
+   [
+    "url",
+    "",
+    "tracker-field-url"
+   ],
+   [
+    "date",
+    "",
+    "tracker-card-date-input"
+   ],
+   [
+    "readonly",
+    "recently",
+    ""
+   ],
+   [
+    "description",
+    "",
+    "tracker-field-description"
+   ]
+  ],
+  "summary": {
+   "title": "Co text",
+   "role": "Role text",
+   "tone": "rejected",
+   "dates": [
+    [
+     "tracker-card-meta-row tracker-card-meta-submitted",
+     "Submitted: —"
+    ],
+    [
+     "tracker-card-meta-row tracker-card-meta-updated hidden",
+     "Updated: recently"
+    ]
+   ],
+   "details": [
+    [
+     "tracker-summary-salary",
+     null,
+     null,
+     "competitive"
+    ],
+    [
+     "meta-emoji meta-flag",
+     "Anywhere",
+     null,
+     ""
+    ],
+    [
+     "meta-tag",
+     "On-site",
+     null,
+     "Onsite"
+    ],
+    [
+     "tracker-summary-sentiment tracker-sentiment-interactive",
+     "Sentiment: Need more research (click to change)",
+     "research",
+     "🔍"
+    ],
+    [
+     "tracker-score-stars tracker-score-interactive",
+     "Not scored (click to set)",
+     null,
+     "★★★★★"
+    ]
+   ],
+   "filled": 0
+  }
+ },
+ "card zero": {
+  "hash": "eaa4f6641001422de8b83434ab51677e58270a2928e84d7aa7200332bede50e8",
+  "card": [
+   "tracker-card",
+   "zero",
+   "retired",
+   ""
+  ],
+  "selected": [
+   [
+    "status",
+    "retired"
+   ],
+   [
+    "location_select",
+    "other"
+   ],
+   [
+    "employment_type",
+    "Full-time"
+   ],
+   [
+    "verdict",
+    "interview_prep"
+   ],
+   [
+    "scorecard_select",
+    "0"
+   ]
+  ],
+  "inputs": [
+   [
+    "company",
+    "Co zero",
+    "tracker-field-company"
+   ],
+   [
+    "title",
+    "Role zero",
+    "tracker-field-title"
+   ],
+   [
+    "location_other",
+    "Berlin",
+    "tracker-location-other"
+   ],
+   [
+    "remote",
+    "",
+    ""
+   ],
+   [
+    "pay_min",
+    "",
+    ""
+   ],
+   [
+    "min",
+    "0",
+    "pay-slider"
+   ],
+   [
+    "pay_max",
+    "",
+    ""
+   ],
+   [
+    "max",
+    "0",
+    "pay-slider"
+   ],
+   [
+    "scorecard_other",
+    "",
+    "tracker-scorecard-other hidden"
+   ],
+   [
+    "url",
+    "",
+    "tracker-field-url"
+   ],
+   [
+    "date",
+    "",
+    "tracker-card-date-input"
+   ],
+   [
+    "readonly",
+    "recently",
+    ""
+   ],
+   [
+    "description",
+    "",
+    "tracker-field-description"
+   ]
+  ],
+  "summary": {
+   "title": "Co zero",
+   "role": "Role zero",
+   "tone": "retired",
+   "dates": [
+    [
+     "tracker-card-meta-row tracker-card-meta-submitted",
+     "Submitted: —"
+    ],
+    [
+     "tracker-card-meta-row tracker-card-meta-updated hidden",
+     "Updated: recently"
+    ]
+   ],
+   "details": [
+    [
+     "tracker-summary-salary hidden",
+     null,
+     null,
+     ""
+    ],
+    [
+     "meta-emoji meta-flag",
+     "Berlin",
+     null,
+     ""
+    ],
+    [
+     "meta-tag",
+     "On-site",
+     null,
+     "Onsite"
+    ],
+    [
+     "tracker-summary-sentiment tracker-sentiment-interactive",
+     "Sentiment: Interview prep (click to change)",
+     "interview_prep",
+     "➖"
+    ],
+    [
+     "tracker-score-stars tracker-score-interactive is-zero",
+     "Score: ZERO stars (click to set)",
+     null,
+     "★★★★★"
+    ]
+   ],
+   "filled": 0
+  }
+ },
+ "card over": {
+  "hash": "aa98c3c3b2e7000522701b00efb4356a7d52620bfe6ee9835b3c3916269ecde2",
+  "card": [
+   "tracker-card",
+   "over",
+   "drafted",
+   ""
+  ],
+  "selected": [
+   [
+    "status",
+    "drafted"
+   ],
+   [
+    "location_select",
+    "United States"
+   ],
+   [
+    "employment_type",
+    "Full-time"
+   ],
+   [
+    "verdict",
+    "neutral"
+   ],
+   [
+    "scorecard_select",
+    "other"
+   ]
+  ],
+  "inputs": [
+   [
+    "company",
+    "Co over",
+    "tracker-field-company"
+   ],
+   [
+    "title",
+    "Role over",
+    "tracker-field-title"
+   ],
+   [
+    "location_other",
+    "",
+    "tracker-location-other hidden"
+   ],
+   [
+    "remote",
+    "",
+    ""
+   ],
+   [
+    "pay_min",
+    "",
+    ""
+   ],
+   [
+    "min",
+    "0",
+    "pay-slider"
+   ],
+   [
+    "pay_max",
+    "",
+    ""
+   ],
+   [
+    "max",
+    "0",
+    "pay-slider"
+   ],
+   [
+    "scorecard_other",
+    "about 9 out of ten",
+    "tracker-scorecard-other"
+   ],
+   [
+    "url",
+    "",
+    "tracker-field-url"
+   ],
+   [
+    "date",
+    "",
+    "tracker-card-date-input"
+   ],
+   [
+    "readonly",
+    "recently",
+    ""
+   ],
+   [
+    "description",
+    "",
+    "tracker-field-description"
+   ]
+  ],
+  "summary": {
+   "title": "Co over",
+   "role": "Role over",
+   "tone": "drafted",
+   "dates": [
+    [
+     "tracker-card-meta-row tracker-card-meta-submitted hidden",
+     "Submitted: —"
+    ],
+    [
+     "tracker-card-meta-row tracker-card-meta-updated",
+     "Updated: recently"
+    ]
+   ],
+   "details": [
+    [
+     "tracker-summary-salary hidden",
+     null,
+     null,
+     ""
+    ],
+    [
+     "meta-emoji meta-flag",
+     "Location not set",
+     null,
+     ""
+    ],
+    [
+     "meta-tag",
+     "On-site",
+     null,
+     "Onsite"
+    ],
+    [
+     "tracker-summary-sentiment tracker-sentiment-interactive",
+     "Sentiment: Neutral / maybe (click to change)",
+     "neutral",
+     "➖"
+    ],
+    [
+     "tracker-score-stars tracker-score-interactive",
+     "Score: about 9 out of ten (click to set)",
+     null,
+     "★★★★★"
+    ]
+   ],
+   "filled": 5
+  }
+ },
+ "card nan": {
+  "hash": "5bfcf7e9d5540bb5ea5d2d29fd9c9c0660f87360a71801112e012947521a9d57",
+  "card": [
+   "tracker-card",
+   "nan",
+   "drafted",
+   ""
+  ],
+  "selected": [
+   [
+    "status",
+    "drafted"
+   ],
+   [
+    "location_select",
+    "United States"
+   ],
+   [
+    "employment_type",
+    "Full-time"
+   ],
+   [
+    "verdict",
+    "neutral"
+   ],
+   [
+    "scorecard_select",
+    "other"
+   ]
+  ],
+  "inputs": [
+   [
+    "company",
+    "Co nan",
+    "tracker-field-company"
+   ],
+   [
+    "title",
+    "Role nan",
+    "tracker-field-title"
+   ],
+   [
+    "location_other",
+    "",
+    "tracker-location-other hidden"
+   ],
+   [
+    "remote",
+    "",
+    ""
+   ],
+   [
+    "pay_min",
+    "1000",
+    ""
+   ],
+   [
+    "min",
+    "1000",
+    "pay-slider"
+   ],
+   [
+    "pay_max",
+    "1000",
+    ""
+   ],
+   [
+    "max",
+    "1000",
+    "pay-slider"
+   ],
+   [
+    "scorecard_other",
+    "1/0",
+    "tracker-scorecard-other"
+   ],
+   [
+    "url",
+    "",
+    "tracker-field-url"
+   ],
+   [
+    "date",
+    "",
+    "tracker-card-date-input"
+   ],
+   [
+    "readonly",
+    "recently",
+    ""
+   ],
+   [
+    "description",
+    "",
+    "tracker-field-description"
+   ]
+  ],
+  "summary": {
+   "title": "Co nan",
+   "role": "Role nan",
+   "tone": "drafted",
+   "dates": [
+    [
+     "tracker-card-meta-row tracker-card-meta-submitted hidden",
+     "Submitted: —"
+    ],
+    [
+     "tracker-card-meta-row tracker-card-meta-updated",
+     "Updated: recently"
+    ]
+   ],
+   "details": [
+    [
+     "tracker-summary-salary",
+     null,
+     null,
+     "$1,000 - $1,000"
+    ],
+    [
+     "meta-emoji meta-flag",
+     "Location not set",
+     null,
+     ""
+    ],
+    [
+     "meta-tag",
+     "On-site",
+     null,
+     "Onsite"
+    ],
+    [
+     "tracker-summary-sentiment tracker-sentiment-interactive",
+     "Sentiment: Neutral / maybe (click to change)",
+     "neutral",
+     "➖"
+    ],
+    [
+     "tracker-score-stars tracker-score-interactive",
+     "Not scored (click to set)",
+     null,
+     "★★★★★"
+    ]
+   ],
+   "filled": 0
+  }
+ },
+ "card small": {
+  "hash": "421a7c288381151ef1c98bb469559d94ff94209a8361a671023bdfcb745eaad3",
+  "card": [
+   "tracker-card",
+   "small",
+   "drafted",
+   ""
+  ],
+  "selected": [
+   [
+    "status",
+    "drafted"
+   ],
+   [
+    "location_select",
+    "United States"
+   ],
+   [
+    "employment_type",
+    "Full-time"
+   ],
+   [
+    "verdict",
+    "neutral"
+   ],
+   [
+    "scorecard_select",
+    "other"
+   ]
+  ],
+  "inputs": [
+   [
+    "company",
+    "Co small",
+    "tracker-field-company"
+   ],
+   [
+    "title",
+    "Role small",
+    "tracker-field-title"
+   ],
+   [
+    "location_other",
+    "",
+    "tracker-location-other hidden"
+   ],
+   [
+    "remote",
+    "",
+    ""
+   ],
+   [
+    "pay_min",
+    "",
+    ""
+   ],
+   [
+    "min",
+    "0",
+    "pay-slider"
+   ],
+   [
+    "pay_max",
+    "",
+    ""
+   ],
+   [
+    "max",
+    "0",
+    "pay-slider"
+   ],
+   [
+    "scorecard_other",
+    "rated 4 stars",
+    "tracker-scorecard-other"
+   ],
+   [
+    "url",
+    "",
+    "tracker-field-url"
+   ],
+   [
+    "date",
+    "",
+    "tracker-card-date-input"
+   ],
+   [
+    "readonly",
+    "recently",
+    ""
+   ],
+   [
+    "description",
+    "",
+    "tracker-field-description"
+   ]
+  ],
+  "summary": {
+   "title": "Co small",
+   "role": "Role small",
+   "tone": "drafted",
+   "dates": [
+    [
+     "tracker-card-meta-row tracker-card-meta-submitted hidden",
+     "Submitted: —"
+    ],
+    [
+     "tracker-card-meta-row tracker-card-meta-updated",
+     "Updated: recently"
+    ]
+   ],
+   "details": [
+    [
+     "tracker-summary-salary hidden",
+     null,
+     null,
+     ""
+    ],
+    [
+     "meta-emoji meta-flag",
+     "Location not set",
+     null,
+     ""
+    ],
+    [
+     "meta-tag",
+     "On-site",
+     null,
+     "Onsite"
+    ],
+    [
+     "tracker-summary-sentiment tracker-sentiment-interactive",
+     "Sentiment: Neutral / maybe (click to change)",
+     "neutral",
+     "➖"
+    ],
+    [
+     "tracker-score-stars tracker-score-interactive",
+     "Score: rated 4 stars (click to set)",
+     null,
+     "★★★★★"
+    ]
+   ],
+   "filled": 4
+  }
+ },
+ "patch 0": {
+  "hash": "1212d019d553ad0b09e8e8c965b0d7a2d0a0bba87d0e1bc057bd1179ca926260",
+  "title": "Unknown company",
+  "role": "Untitled role",
+  "tone": "drafted",
+  "dates": [
+   [
+    "tracker-card-meta-row tracker-card-meta-submitted hidden",
+    "Submitted: —"
+   ],
+   [
+    "tracker-card-meta-row tracker-card-meta-updated",
+    "Updated: recently"
+   ]
+  ],
+  "details": [
+   [
+    "tracker-summary-salary hidden",
+    null,
+    null,
+    ""
+   ],
+   [
+    "meta-emoji meta-flag",
+    "Location not set",
+    null,
+    ""
+   ],
+   [
+    "meta-tag",
+    "On-site",
+    null,
+    "Onsite"
+   ],
+   [
+    "tracker-summary-sentiment tracker-sentiment-interactive",
+    "Sentiment: Neutral / maybe (click to change)",
+    "neutral",
+    "➖"
+   ],
+   [
+    "tracker-score-stars tracker-score-interactive",
+    "Not scored (click to set)",
+    null,
+    "★★★★★"
+   ]
+  ],
+  "filled": 0
+ },
+ "patch 1": {
+  "hash": "cbb31e5447157123bb5408f9c905f44610c8ab88a2e1dfded9fa5d1da736b158",
+  "title": "<a class=\"tracker-summary-title-link\" href=\"https://y.test/&quot;\" target=\"_blank\" rel=\"noopener\">&lt;New&gt;</a>",
+  "role": "Lead",
+  "tone": "pending",
+  "dates": [
+   [
+    "tracker-card-meta-row tracker-card-meta-submitted hidden",
+    "Submitted: 2026-05-06"
+   ],
+   [
+    "tracker-card-meta-row tracker-card-meta-updated",
+    "Updated: May 7, 8:09 AM"
+   ]
+  ],
+  "details": [
+   [
+    "tracker-summary-salary",
+    null,
+    null,
+    "$1 - $2"
+   ],
+   [
+    "meta-emoji meta-flag",
+    "Ohio",
+    null,
+    ""
+   ],
+   [
+    "meta-tag",
+    "Remote / WFH",
+    null,
+    "Remote"
+   ],
+   [
+    "meta-tag",
+    "Type: Contract",
+    null,
+    "Contract"
+   ],
+   [
+    "tracker-summary-sentiment tracker-sentiment-interactive",
+    "Sentiment: No, not a fit (click to change)",
+    "no",
+    "❌"
+   ],
+   [
+    "tracker-score-stars tracker-score-interactive",
+    "Score: 2/5 (click to set)",
+    null,
+    "★★★★★"
+   ]
+  ],
+  "filled": 2
+ },
+ "patch 2": {
+  "hash": "c9ec7793a93f37affd90df923e7fccfc4e80493cd593740738a8049efaca3931",
+  "title": "Plain",
+  "role": "Untitled role",
+  "tone": "offer",
+  "dates": [
+   [
+    "tracker-card-meta-row tracker-card-meta-submitted",
+    "Submitted: —"
+   ],
+   [
+    "tracker-card-meta-row tracker-card-meta-updated hidden",
+    "Updated: recently"
+   ]
+  ],
+  "details": [
+   [
+    "tracker-summary-salary",
+    null,
+    null,
+    "DOE"
+   ],
+   [
+    "meta-emoji meta-flag",
+    "Location not set",
+    null,
+    ""
+   ],
+   [
+    "meta-tag",
+    "On-site",
+    null,
+    "Onsite"
+   ],
+   [
+    "tracker-summary-sentiment tracker-sentiment-interactive",
+    "Sentiment: Neutral / maybe (click to change)",
+    "neutral",
+    "➖"
+   ],
+   [
+    "tracker-score-stars tracker-score-interactive",
+    "Not scored (click to set)",
+    null,
+    "★★★★★"
+   ]
+  ],
+  "filled": 0
+ },
+ "counts": [
+  4,
+  1,
+  1
+ ],
+ "lanes initial": {
+  "snapshot": [
+   {
+    "hash": "6a75134eebdf983dbd05673633ac18cc0ac7e56f9956c3ac864bd5f08cfac4a4",
+    "lanes": [
+     [
+      "tracker-lane tracker-lane-stacked",
+      "Drafts",
+      [
+       "4",
+       "4",
+       "0"
+      ]
+     ]
+    ],
+    "cards": [],
+    "bubbles": [
+     [
+      "tracker-overflow-bubble",
+      "a",
+      "C"
+     ],
+     [
+      "tracker-overflow-bubble",
+      "b",
+      "C"
+     ],
+     [
+      "tracker-overflow-bubble",
+      "c",
+      "C"
+     ],
+     [
+      "tracker-overflow-bubble",
+      "d",
+      "C"
+     ]
+    ],
+    "buttons": [
+     "Collapse",
+     "+"
+    ],
+    "hints": []
+   },
+   {
+    "hash": "e5ae3e087b8dab5a42656bfbb4abf36b3b13d477d61f175c5c3836ca2c7471cf",
+    "lanes": [
+     [
+      "tracker-lane",
+      "Submitted",
+      [
+       "1"
+      ]
+     ]
+    ],
+    "cards": [],
+    "bubbles": [
+     [
+      "tracker-overflow-bubble",
+      "e",
+      "Z"
+     ]
+    ],
+    "buttons": [
+     "+",
+     "Collapse"
+    ],
+    "hints": []
+   },
+   {
+    "hash": "f120738f11ed8a000cb8715f67c439af3762dc927c4e52ff8e3a6512665bd6d4",
+    "lanes": [
+     [
+      "tracker-lane tracker-lane-final tracker-lane-final-dock is-collapsed",
+      "Rejected",
+      [
+       "1"
+      ]
+     ]
+    ],
+    "cards": [],
+    "bubbles": [
+     [
+      "tracker-final-bubble",
+      "g",
+      "?"
+     ],
+     [
+      "tracker-final-bubble tracker-final-bubble-clear",
+      "clear",
+      "×"
+     ]
+    ],
+    "buttons": [
+     "Expand"
+    ],
+    "hints": []
+   },
+   {
+    "hash": "eb85ab7f82ae45d57803bdb845f4055242d7240ef21898c8b66e6ff1de22bb4a",
+    "lanes": [
+     [
+      "tracker-lane tracker-lane-final tracker-lane-final-dock is-collapsed",
+      "Retired",
+      [
+       "1"
+      ]
+     ]
+    ],
+    "cards": [],
+    "bubbles": [
+     [
+      "tracker-final-bubble",
+      "h",
+      "C"
+     ],
+     [
+      "tracker-final-bubble tracker-final-bubble-clear",
+      "clear",
+      "×"
+     ]
+    ],
+    "buttons": [
+     "Expand"
+    ],
+    "hints": []
+   }
+  ],
+  "empty": [
+   "030d932696cccb36a1b9a6d2dd1be60fae7200f73272541a33668a6305bad7a6",
+   "0c488f4ab827058c430720fd138e2f64b360e3c75748e1fa1a4c1a72fe86b6d4",
+   "edbae96dd95f6e59f0e025765c3c4276567436fc3209b7da3f6afe5bd1e7ce8a"
+  ]
+ },
+ "lanes selected": {
+  "snapshot": [
+   {
+    "hash": "c0201c1d9d89823f1c8bf970d848cd132aa00e2dff10d31f5df8120b7d7c15c4",
+    "lanes": [
+     [
+      "tracker-lane tracker-lane-stacked",
+      "Drafts",
+      [
+       "4",
+       "4",
+       "0"
+      ]
+     ]
+    ],
+    "cards": [
+     "a"
+    ],
+    "bubbles": [
+     [
+      "tracker-overflow-bubble is-expanded",
+      "a",
+      "C"
+     ],
+     [
+      "tracker-overflow-bubble",
+      "b",
+      "C"
+     ],
+     [
+      "tracker-overflow-bubble",
+      "c",
+      "C"
+     ],
+     [
+      "tracker-overflow-bubble",
+      "d",
+      "C"
+     ]
+    ],
+    "buttons": [
+     "Collapse",
+     "+"
+    ],
+    "hints": []
+   },
+   {
+    "hash": "e5ae3e087b8dab5a42656bfbb4abf36b3b13d477d61f175c5c3836ca2c7471cf",
+    "lanes": [
+     [
+      "tracker-lane",
+      "Submitted",
+      [
+       "1"
+      ]
+     ]
+    ],
+    "cards": [],
+    "bubbles": [
+     [
+      "tracker-overflow-bubble",
+      "e",
+      "Z"
+     ]
+    ],
+    "buttons": [
+     "+",
+     "Collapse"
+    ],
+    "hints": []
+   },
+   {
+    "hash": "9d52369b682038fbf5134af0f038e1f458844066cb7e8e8736b8e27695772b1c",
+    "lanes": [
+     [
+      "tracker-lane tracker-lane-final tracker-lane-final-dock",
+      "Rejected",
+      [
+       "1"
+      ]
+     ]
+    ],
+    "cards": [
+     "g"
+    ],
+    "bubbles": [
+     [
+      "tracker-final-bubble is-expanded",
+      "g",
+      "?"
+     ],
+     [
+      "tracker-final-bubble tracker-final-bubble-clear is-active",
+      "clear",
+      "×"
+     ]
+    ],
+    "buttons": [
+     "Collapse"
+    ],
+    "hints": [
+     "Select more bubbles to stack preview cards, or use Clear to reset."
+    ]
+   },
+   {
+    "hash": "e08ceaddbb74cc3058d546f6e95f2ab7cd7da17b30d614c6470f1b9a063f017f",
+    "lanes": [
+     [
+      "tracker-lane tracker-lane-final tracker-lane-final-dock is-collapsed",
+      "Retired",
+      [
+       "1"
+      ]
+     ]
+    ],
+    "cards": [],
+    "bubbles": [
+     [
+      "tracker-final-bubble",
+      "h",
+      "C"
+     ],
+     [
+      "tracker-final-bubble tracker-final-bubble-clear is-active",
+      "clear",
+      "×"
+     ]
+    ],
+    "buttons": [
+     "Expand"
+    ],
+    "hints": []
+   }
+  ],
+  "empty": [
+   "030d932696cccb36a1b9a6d2dd1be60fae7200f73272541a33668a6305bad7a6",
+   "0c488f4ab827058c430720fd138e2f64b360e3c75748e1fa1a4c1a72fe86b6d4",
+   "d189ccbbef53f736383025da8cf1f9ce9abf4ca1397b87d43cbd7c38e78d6e8b"
+  ]
+ },
+ "lanes dock open, nothing picked": {
+  "snapshot": [
+   {
+    "hash": "c0201c1d9d89823f1c8bf970d848cd132aa00e2dff10d31f5df8120b7d7c15c4",
+    "lanes": [
+     [
+      "tracker-lane tracker-lane-stacked",
+      "Drafts",
+      [
+       "4",
+       "4",
+       "0"
+      ]
+     ]
+    ],
+    "cards": [
+     "a"
+    ],
+    "bubbles": [
+     [
+      "tracker-overflow-bubble is-expanded",
+      "a",
+      "C"
+     ],
+     [
+      "tracker-overflow-bubble",
+      "b",
+      "C"
+     ],
+     [
+      "tracker-overflow-bubble",
+      "c",
+      "C"
+     ],
+     [
+      "tracker-overflow-bubble",
+      "d",
+      "C"
+     ]
+    ],
+    "buttons": [
+     "Collapse",
+     "+"
+    ],
+    "hints": []
+   },
+   {
+    "hash": "e5ae3e087b8dab5a42656bfbb4abf36b3b13d477d61f175c5c3836ca2c7471cf",
+    "lanes": [
+     [
+      "tracker-lane",
+      "Submitted",
+      [
+       "1"
+      ]
+     ]
+    ],
+    "cards": [],
+    "bubbles": [
+     [
+      "tracker-overflow-bubble",
+      "e",
+      "Z"
+     ]
+    ],
+    "buttons": [
+     "+",
+     "Collapse"
+    ],
+    "hints": []
+   },
+   {
+    "hash": "44fbdf8c588af977e35e4a9f90be7130aaed79c4b90f1fbd7c9ca5e5ccb6eba9",
+    "lanes": [
+     [
+      "tracker-lane tracker-lane-final tracker-lane-final-dock",
+      "Rejected",
+      [
+       "1"
+      ]
+     ]
+    ],
+    "cards": [],
+    "bubbles": [
+     [
+      "tracker-final-bubble",
+      "g",
+      "?"
+     ],
+     [
+      "tracker-final-bubble tracker-final-bubble-clear is-active",
+      "clear",
+      "×"
+     ]
+    ],
+    "buttons": [
+     "Collapse"
+    ],
+    "hints": [
+     "Click a bubble to open a read-only card preview."
+    ]
+   },
+   {
+    "hash": "e08ceaddbb74cc3058d546f6e95f2ab7cd7da17b30d614c6470f1b9a063f017f",
+    "lanes": [
+     [
+      "tracker-lane tracker-lane-final tracker-lane-final-dock is-collapsed",
+      "Retired",
+      [
+       "1"
+      ]
+     ]
+    ],
+    "cards": [],
+    "bubbles": [
+     [
+      "tracker-final-bubble",
+      "h",
+      "C"
+     ],
+     [
+      "tracker-final-bubble tracker-final-bubble-clear is-active",
+      "clear",
+      "×"
+     ]
+    ],
+    "buttons": [
+     "Expand"
+    ],
+    "hints": []
+   }
+  ],
+  "empty": [
+   "030d932696cccb36a1b9a6d2dd1be60fae7200f73272541a33668a6305bad7a6",
+   "0c488f4ab827058c430720fd138e2f64b360e3c75748e1fa1a4c1a72fe86b6d4",
+   "d189ccbbef53f736383025da8cf1f9ce9abf4ca1397b87d43cbd7c38e78d6e8b"
+  ]
+ },
+ "flags": [
+  true,
+  false,
+  false,
+  false
+ ],
+ "lanes bulk": {
+  "snapshot": [
+   {
+    "hash": "6a75134eebdf983dbd05673633ac18cc0ac7e56f9956c3ac864bd5f08cfac4a4",
+    "lanes": [
+     [
+      "tracker-lane tracker-lane-stacked",
+      "Drafts",
+      [
+       "4",
+       "4",
+       "0"
+      ]
+     ]
+    ],
+    "cards": [],
+    "bubbles": [
+     [
+      "tracker-overflow-bubble",
+      "a",
+      "C"
+     ],
+     [
+      "tracker-overflow-bubble",
+      "b",
+      "C"
+     ],
+     [
+      "tracker-overflow-bubble",
+      "c",
+      "C"
+     ],
+     [
+      "tracker-overflow-bubble",
+      "d",
+      "C"
+     ]
+    ],
+    "buttons": [
+     "Collapse",
+     "+"
+    ],
+    "hints": []
+   },
+   {
+    "hash": "3409d3a0ae1143c560e852e8a014a2c9344b15101de5289bdb95c69ed708e9a0",
+    "lanes": [
+     [
+      "tracker-lane",
+      "Submitted",
+      [
+       "1"
+      ]
+     ]
+    ],
+    "cards": [
+     "e"
+    ],
+    "bubbles": [
+     [
+      "tracker-overflow-bubble is-expanded",
+      "e",
+      "Z"
+     ]
+    ],
+    "buttons": [
+     "×",
+     "Collapse"
+    ],
+    "hints": []
+   },
+   {
+    "hash": "44fbdf8c588af977e35e4a9f90be7130aaed79c4b90f1fbd7c9ca5e5ccb6eba9",
+    "lanes": [
+     [
+      "tracker-lane tracker-lane-final tracker-lane-final-dock",
+      "Rejected",
+      [
+       "1"
+      ]
+     ]
+    ],
+    "cards": [],
+    "bubbles": [
+     [
+      "tracker-final-bubble",
+      "g",
+      "?"
+     ],
+     [
+      "tracker-final-bubble tracker-final-bubble-clear is-active",
+      "clear",
+      "×"
+     ]
+    ],
+    "buttons": [
+     "Collapse"
+    ],
+    "hints": [
+     "Click a bubble to open a read-only card preview."
+    ]
+   },
+   {
+    "hash": "9d9862e19f0ee94c36bec57971d2f9b95f100b11c5d8c79558aa443cb95d2732",
+    "lanes": [
+     [
+      "tracker-lane tracker-lane-final tracker-lane-final-dock is-collapsed",
+      "Retired",
+      [
+       "1"
+      ]
+     ]
+    ],
+    "cards": [],
+    "bubbles": [
+     [
+      "tracker-final-bubble is-expanded",
+      "h",
+      "C"
+     ],
+     [
+      "tracker-final-bubble tracker-final-bubble-clear is-active",
+      "clear",
+      "×"
+     ]
+    ],
+    "buttons": [
+     "Expand"
+    ],
+    "hints": []
+   }
+  ],
+  "empty": [
+   "030d932696cccb36a1b9a6d2dd1be60fae7200f73272541a33668a6305bad7a6",
+   "0c488f4ab827058c430720fd138e2f64b360e3c75748e1fa1a4c1a72fe86b6d4",
+   "d189ccbbef53f736383025da8cf1f9ce9abf4ca1397b87d43cbd7c38e78d6e8b"
+  ]
+ },
+ "lanes cleared": {
+  "snapshot": [
+   {
+    "hash": "6a75134eebdf983dbd05673633ac18cc0ac7e56f9956c3ac864bd5f08cfac4a4",
+    "lanes": [
+     [
+      "tracker-lane tracker-lane-stacked",
+      "Drafts",
+      [
+       "4",
+       "4",
+       "0"
+      ]
+     ]
+    ],
+    "cards": [],
+    "bubbles": [
+     [
+      "tracker-overflow-bubble",
+      "a",
+      "C"
+     ],
+     [
+      "tracker-overflow-bubble",
+      "b",
+      "C"
+     ],
+     [
+      "tracker-overflow-bubble",
+      "c",
+      "C"
+     ],
+     [
+      "tracker-overflow-bubble",
+      "d",
+      "C"
+     ]
+    ],
+    "buttons": [
+     "Collapse",
+     "+"
+    ],
+    "hints": []
+   },
+   {
+    "hash": "e5ae3e087b8dab5a42656bfbb4abf36b3b13d477d61f175c5c3836ca2c7471cf",
+    "lanes": [
+     [
+      "tracker-lane",
+      "Submitted",
+      [
+       "1"
+      ]
+     ]
+    ],
+    "cards": [],
+    "bubbles": [
+     [
+      "tracker-overflow-bubble",
+      "e",
+      "Z"
+     ]
+    ],
+    "buttons": [
+     "+",
+     "Collapse"
+    ],
+    "hints": []
+   },
+   {
+    "hash": "f120738f11ed8a000cb8715f67c439af3762dc927c4e52ff8e3a6512665bd6d4",
+    "lanes": [
+     [
+      "tracker-lane tracker-lane-final tracker-lane-final-dock is-collapsed",
+      "Rejected",
+      [
+       "1"
+      ]
+     ]
+    ],
+    "cards": [],
+    "bubbles": [
+     [
+      "tracker-final-bubble",
+      "g",
+      "?"
+     ],
+     [
+      "tracker-final-bubble tracker-final-bubble-clear",
+      "clear",
+      "×"
+     ]
+    ],
+    "buttons": [
+     "Expand"
+    ],
+    "hints": []
+   },
+   {
+    "hash": "eb85ab7f82ae45d57803bdb845f4055242d7240ef21898c8b66e6ff1de22bb4a",
+    "lanes": [
+     [
+      "tracker-lane tracker-lane-final tracker-lane-final-dock is-collapsed",
+      "Retired",
+      [
+       "1"
+      ]
+     ]
+    ],
+    "cards": [],
+    "bubbles": [
+     [
+      "tracker-final-bubble",
+      "h",
+      "C"
+     ],
+     [
+      "tracker-final-bubble tracker-final-bubble-clear",
+      "clear",
+      "×"
+     ]
+    ],
+    "buttons": [
+     "Expand"
+    ],
+    "hints": []
+   }
+  ],
+  "empty": [
+   "030d932696cccb36a1b9a6d2dd1be60fae7200f73272541a33668a6305bad7a6",
+   "0c488f4ab827058c430720fd138e2f64b360e3c75748e1fa1a4c1a72fe86b6d4",
+   "edbae96dd95f6e59f0e025765c3c4276567436fc3209b7da3f6afe5bd1e7ce8a"
+  ]
+ },
+ "board first open": {
+  "hash": "34e4c78da0923d147b4483d4492a3e763e616edf665a1aebcf239468df7b4b82",
+  "lanes": [
+   [
+    "tracker-lane tracker-lane-stacked",
+    "Drafts",
+    [
+     "4",
+     "4",
+     "0"
+    ]
+   ],
+   [
+    "tracker-lane",
+    "Submitted",
+    [
+     "1"
+    ]
+   ],
+   [
+    "tracker-lane tracker-lane-stacked",
+    "Later stages",
+    [
+     "1",
+     "1",
+     "0"
+    ]
+   ],
+   [
+    "tracker-lane tracker-lane-final tracker-lane-final-dock is-collapsed",
+    "Rejected",
+    [
+     "0"
+    ]
+   ],
+   [
+    "tracker-lane tracker-lane-final tracker-lane-final-dock is-collapsed",
+    "Retired",
+    [
+     "0"
+    ]
+   ]
+  ],
+  "cards": [
+   "a",
+   "b",
+   "c",
+   "e",
+   "f"
+  ],
+  "bubbles": [
+   [
+    "tracker-overflow-bubble is-expanded",
+    "a",
+    "C"
+   ],
+   [
+    "tracker-overflow-bubble is-expanded",
+    "b",
+    "C"
+   ],
+   [
+    "tracker-overflow-bubble is-expanded",
+    "c",
+    "C"
+   ],
+   [
+    "tracker-overflow-bubble",
+    "d",
+    "C"
+   ],
+   [
+    "tracker-overflow-bubble is-expanded",
+    "e",
+    "Z"
+   ],
+   [
+    "tracker-overflow-bubble is-expanded",
+    "f",
+    "?"
+   ]
+  ],
+  "buttons": [
+   "Collapse",
+   "+",
+   "×",
+   "Collapse",
+   "Collapse",
+   "×",
+   "Expand",
+   "Expand"
+  ],
+  "hints": [
+   "Nothing here yet.",
+   "Nothing here yet."
+  ],
+  "inline": [
+   "Saved",
+   "tracker-status-inline tracker-status-inline-docked success"
+  ],
+  "empty": [
+   "",
+   "hidden"
+  ],
+  "stats": [
+   "8",
+   "1",
+   "6",
+   "6 / 8 active"
+  ],
+  "header": "6 of 8 tracked applications still active. Open tracker workspace.",
+  "search": ""
+ },
+ "board after toggles": {
+  "hash": "f41d7075888cd7ed0d45cdab40a4b4a5ea90301bb3523a418b86876f1fed27f9",
+  "lanes": [
+   [
+    "tracker-lane tracker-lane-stacked is-collapsed",
+    "Drafts",
+    [
+     "4",
+     "4",
+     "0"
+    ]
+   ],
+   [
+    "tracker-lane",
+    "Submitted",
+    [
+     "1"
+    ]
+   ],
+   [
+    "tracker-lane tracker-lane-stacked is-collapsed",
+    "Later stages",
+    [
+     "1",
+     "1",
+     "0"
+    ]
+   ],
+   [
+    "tracker-lane tracker-lane-final tracker-lane-final-dock is-collapsed",
+    "Rejected",
+    [
+     "0"
+    ]
+   ],
+   [
+    "tracker-lane tracker-lane-final tracker-lane-final-dock is-collapsed",
+    "Retired",
+    [
+     "0"
+    ]
+   ]
+  ],
+  "cards": [
+   "e"
+  ],
+  "bubbles": [
+   [
+    "tracker-overflow-bubble",
+    "a",
+    "C"
+   ],
+   [
+    "tracker-overflow-bubble is-expanded",
+    "b",
+    "C"
+   ],
+   [
+    "tracker-overflow-bubble is-expanded",
+    "c",
+    "C"
+   ],
+   [
+    "tracker-overflow-bubble",
+    "d",
+    "C"
+   ],
+   [
+    "tracker-overflow-bubble is-expanded",
+    "e",
+    "Z"
+   ],
+   [
+    "tracker-overflow-bubble is-expanded",
+    "f",
+    "?"
+   ]
+  ],
+  "buttons": [
+   "Expand",
+   "+",
+   "×",
+   "Collapse",
+   "Expand",
+   "×",
+   "Expand",
+   "Expand"
+  ],
+  "hints": [
+   "Nothing here yet.",
+   "Nothing here yet."
+  ],
+  "inline": [
+   "Nope",
+   "tracker-status-inline tracker-status-inline-docked error"
+  ],
+  "empty": [
+   "",
+   "hidden"
+  ],
+  "stats": [
+   "8",
+   "1",
+   "6",
+   "6 / 8 active"
+  ],
+  "header": "6 of 8 tracked applications still active. Open tracker workspace.",
+  "search": ""
+ },
+ "board all with query": {
+  "hash": "2d7177cf9606471091f3d7911406b99653f16d9985f10955b17ed68db6592b17",
+  "lanes": [
+   [
+    "tracker-lane tracker-lane-stacked is-collapsed",
+    "Drafts",
+    [
+     "4",
+     "4",
+     "0"
+    ]
+   ],
+   [
+    "tracker-lane",
+    "Submitted",
+    [
+     "0"
+    ]
+   ],
+   [
+    "tracker-lane tracker-lane-stacked is-collapsed",
+    "Later stages",
+    [
+     "0",
+     "0",
+     "0"
+    ]
+   ],
+   [
+    "tracker-lane tracker-lane-final tracker-lane-final-dock is-collapsed",
+    "Rejected",
+    [
+     "0"
+    ]
+   ],
+   [
+    "tracker-lane tracker-lane-final tracker-lane-final-dock is-collapsed",
+    "Retired",
+    [
+     "1"
+    ]
+   ]
+  ],
+  "cards": [],
+  "bubbles": [
+   [
+    "tracker-overflow-bubble",
+    "a",
+    "C"
+   ],
+   [
+    "tracker-overflow-bubble is-expanded",
+    "b",
+    "C"
+   ],
+   [
+    "tracker-overflow-bubble is-expanded",
+    "c",
+    "C"
+   ],
+   [
+    "tracker-overflow-bubble",
+    "d",
+    "C"
+   ],
+   [
+    "tracker-final-bubble",
+    "h",
+    "C"
+   ],
+   [
+    "tracker-final-bubble tracker-final-bubble-clear is-active",
+    "clear",
+    "×"
+   ]
+  ],
+  "buttons": [
+   "Expand",
+   "+",
+   "Collapse",
+   "Expand",
+   "Expand",
+   "Expand"
+  ],
+  "hints": [
+   "Nothing here yet."
+  ],
+  "inline": [
+   "Nope",
+   "tracker-status-inline tracker-status-inline-docked error"
+  ],
+  "empty": [
+   "",
+   "hidden"
+  ],
+  "stats": [
+   "8",
+   "1",
+   "6",
+   "6 / 8 active"
+  ],
+  "header": "6 of 8 tracked applications still active. Open tracker workspace.",
+  "search": "co"
+ },
+ "board no match": {
+  "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "lanes": [],
+  "cards": [],
+  "bubbles": [],
+  "buttons": [],
+  "hints": [],
+  "inline": null,
+  "empty": [
+   "No tracked applications match the current filters.",
+   ""
+  ],
+  "stats": [
+   "8",
+   "1",
+   "6",
+   "6 / 8 active"
+  ],
+  "header": "6 of 8 tracked applications still active. Open tracker workspace.",
+  "search": "zzz"
+ },
+ "board empty": {
+  "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "lanes": [],
+  "cards": [],
+  "bubbles": [],
+  "buttons": [],
+  "hints": [],
+  "inline": null,
+  "empty": [
+   "No applications tracked yet.",
+   ""
+  ],
+  "stats": [
+   "0",
+   "0",
+   "0",
+   "0 / 0 active"
+  ],
+  "header": "0 of 0 tracked applications still active. Open tracker workspace.",
+  "search": ""
+ }
+}
