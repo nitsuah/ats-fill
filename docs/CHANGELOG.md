@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-- CI: add PR and weekly full-history Semgrep/Gitleaks scans through the pinned shared security workflow.
+- CI: run Semgrep on PRs and weekly; run Gitleaks on PRs and weekly, with the weekly scan covering full Git history via the pinned shared workflow.
 
 - Refactor: `popup/tracker/tracker-ui.js` is split into board rendering (`tracker-ui.js`), card markup (`tracker-card.js`) and card field helpers (`tracker-card-fields.js`), with no behavior change (part of #330).
 
