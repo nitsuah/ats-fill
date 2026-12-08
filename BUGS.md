@@ -1,5 +1,5 @@
 # Bugs
 
-> Generated from open `bot:journey` / `bot:review` issues in [nitsuah/ats-fill](https://github.com/nitsuah/ats-fill/issues). Don’t edit this file by hand: fix or close the issue. Updated 2026-12-07 by [the nightly journey run](https://github.com/nitsuah/ats-fill/actions/runs/47762936337).
+> Generated from open `bot:journey` / `bot:review` issues in [nitsuah/ats-fill](https://github.com/nitsuah/ats-fill/issues). Don’t edit this file by hand: fix or close the issue. Updated 2026-12-08 by [the nightly journey run](https://github.com/nitsuah/ats-fill/actions/runs/48000496784).
 
 No open bot issues. 🎉
