@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Pages: pin the showcase `expand.js` script to an immutable commit with a subresource integrity hash.
 - CI: run Semgrep against PRs and the current tree on a weekly schedule; run Gitleaks on PRs and scan full Git history weekly via the pinned shared workflow.
 
 - Refactor: `popup/tracker/tracker-ui.js` is split into board rendering (`tracker-ui.js`), card markup (`tracker-card.js`) and card field helpers (`tracker-card-fields.js`), with no behavior change (part of #330).
