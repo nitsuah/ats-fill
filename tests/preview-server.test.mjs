@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import net from 'node:net';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createPreviewServer } from '../scripts/preview/server.mjs';
 
 function rawGet(port, target) {
@@ -48,4 +52,28 @@ test('malformed percent-encoding returns 400 and the server keeps serving', asyn
     const ok = await rawGet(port, '/manifest.json');
     assert.match(ok, /^HTTP\/1\.1 200/);
   });
+});
+
+test('a symlink inside the root that points outside it is not served', async (t) => {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'preview-outside-'));
+  fs.writeFileSync(path.join(outside, 'secret.txt'), 'outside-root-secret');
+  const link = path.join(root, `.preview-symlink-test-${process.pid}`);
+  try {
+    fs.symlinkSync(outside, link, 'junction');
+  } catch {
+    fs.rmSync(outside, { recursive: true, force: true });
+    t.skip('cannot create symlinks on this platform');
+    return;
+  }
+  try {
+    await withServer(async (port) => {
+      const res = await rawGet(port, `/${path.basename(link)}/secret.txt`);
+      assert.match(res, /^HTTP\/1\.1 (403|404)/);
+      assert.doesNotMatch(res, /outside-root-secret/);
+    });
+  } finally {
+    fs.rmSync(link, { recursive: true, force: true });
+    fs.rmSync(outside, { recursive: true, force: true });
+  }
 });
