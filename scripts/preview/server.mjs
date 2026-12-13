@@ -15,10 +15,12 @@
 
 import http from 'node:http';
 import fs from 'node:fs/promises';
+import { realpathSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const REAL_ROOT = realpathSync(ROOT);
 const PORT = Number(process.env.PORT || 4173);
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -60,6 +62,12 @@ export function createPreviewServer() {
         return res.end();
       }
       try {
+        // Resolve symlinks so a link inside the repo cannot lead outside it.
+        const realRel = path.relative(REAL_ROOT, await fs.realpath(file));
+        if (!realRel || realRel === '..' || realRel.startsWith('..' + path.sep) || path.isAbsolute(realRel)) {
+          res.writeHead(403);
+          return res.end();
+        }
         let body = await fs.readFile(file);
         if (pathname === '/popup/popup.html') {
           body = body.toString().replace('<script type="module" src="popup.js"></script>', `${INJECT}
