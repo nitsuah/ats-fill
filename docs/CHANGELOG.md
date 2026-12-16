@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- CI: bump the Playwright container image to v1.66.0 in the journeys and live-crawl workflows to match the pinned `@playwright/test` 1.66.0 (browser revision mismatch broke the nightly run).
+
 - Security: the preview server resolves symlinks before serving a file, so a link inside the repo can no longer expose files outside it (GHSA-ph5h-f8cv-p3f9).
 
 - CI: removed the PR Annotate workflow. GitHub's default Actions policy blocks its `pull_request_target` event here, and it only added labels and a generic comment.
