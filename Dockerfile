@@ -19,6 +19,8 @@ RUN npm ci
 RUN npx playwright install chromium
 COPY . .
 RUN npm run build
+# Create test-results directory with proper permissions before switching user
+RUN mkdir -p /app/test-results /app/playwright-report && chown -R pwuser:pwuser /app/test-results /app/playwright-report
 # Run as non-root user for security
 USER pwuser
 CMD ["npm", "run", "test:e2e"]
