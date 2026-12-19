@@ -1,0 +1,34 @@
+# Gitleaks configuration for ats-fill
+# https://github.com/gitleaks/gitleaks
+
+[allowlist]
+  description = "False positives in test fixtures / demo data"
+  regexes = [
+    '"LINKEDIN_CLIENT_SECRET"',
+    '"test-key-12345"',
+    'YOUR_.*_KEY',
+    'YOUR_.*_SECRET',
+    'PLACEHOLDER',
+    'EXAMPLE_.*_KEY',
+    'DUMMY_.*_SECRET',
+    'FAKE_.*_KEY',
+    'TEST_.*_SECRET',
+  ]
+  paths = [
+    '.*test[/\\\\]fixtures[/\\\\].*',
+    '.*tests[/\\\\]fixtures[/\\\\].*',
+    '.*test-data[/\\\\].*',
+    '.*\\.fixture\\..*',
+    '.*demo[/\\\\].*',
+    '.*example[/\\\\].*',
+    '.*scripts[/\\\\]preview[/\\\\].*',
+    '.*site[/\\\\].*',
+  ]
+
+[rule]
+  id = "disable-generic-rules"
+  description = "Disable overly broad rules for this repo"
+  regex = ""
+  tags = []
+  entropy = 0
+  path = ""

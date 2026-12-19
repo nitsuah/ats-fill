@@ -70,8 +70,8 @@ export function createPreviewServer() {
         }
         let body = await fs.readFile(file);
         if (pathname === '/popup/popup.html') {
-          body = body.toString().replace('<script type="module" src="popup.js"></script>', `${INJECT}
-  <script type="module" src="popup.js"></script>`);
+        const injectHtml = INJECT;
+        body = body.toString().replace('<script type="module" src="popup.js"></script>', injectHtml + '\n  <script type="module" src="popup.js"></script>');
         }
         res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
         res.end(body);

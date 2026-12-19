@@ -39,7 +39,8 @@ function greenhouseEmbedJob() {
     if (start === -1) continue;
     const post = text.slice(start);
     const field = (name) => {
-      const match = post.match(new RegExp(`"${name}":"((?:[^"\\\\]|\\\\.)*)"`));
+      const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const match = post.match(new RegExp(`"${escaped}":"((?:[^"\\]|\\.)*)"`));
       try { return match ? JSON.parse(`"${match[1]}"`) : ''; } catch { return ''; }
     };
     return { title: field('title'), publicUrl: field('public_url') };
