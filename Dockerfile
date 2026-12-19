@@ -19,10 +19,7 @@ RUN npm ci
 RUN npx playwright install chromium
 COPY . .
 RUN npm run build
-# Create test-results directory with proper permissions before switching user
-RUN mkdir -p /app/test-results /app/playwright-report && chown -R pwuser:pwuser /app/test-results /app/playwright-report
-# Run as non-root user for security
-USER pwuser
+# Run as root for E2E tests (volumes mounted from host need root access)
 CMD ["npm", "run", "test:e2e"]
 
 # Feature-tour video: e2e image + ffmpeg + Kokoro TTS for the voiceover.
@@ -45,6 +42,4 @@ RUN python3 -m venv /opt/kokoro/venv \
     7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5 "$KOKORO_MODEL" \
     bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d "$KOKORO_VOICES" \
     | sha256sum -c -
-# Run as non-root user for security
-USER pwuser
 CMD ["npm", "run", "video"]
