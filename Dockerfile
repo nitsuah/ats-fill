@@ -7,6 +7,8 @@ RUN npm ci
 
 FROM deps AS test
 COPY . .
+# Run as non-root user for security
+USER node
 CMD ["npm", "test"]
 
 FROM mcr.microsoft.com/playwright:v1.65.0-noble AS e2e
@@ -17,6 +19,7 @@ RUN npm ci
 RUN npx playwright install chromium
 COPY . .
 RUN npm run build
+# Run as root for E2E tests (volumes mounted from host need root access)
 CMD ["npm", "run", "test:e2e"]
 
 # Feature-tour video: e2e image + ffmpeg + Kokoro TTS for the voiceover.

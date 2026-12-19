@@ -26,6 +26,9 @@ updates:
           - 'patch'
     commit-message:
       prefix: 'chore(deps)'
+    # Add cooldown to avoid updating on potentially malicious newly published packages
+    cooldown:
+      days: 7
 
   # Enable version updates for GitHub Actions
   - package-ecosystem: 'github-actions'
@@ -45,3 +48,6 @@ updates:
         patterns: ['*']
     commit-message:
       prefix: 'chore(ci)'
+    # Add cooldown for Actions too
+    cooldown:
+      days: 7
