@@ -40,6 +40,7 @@ function greenhouseEmbedJob() {
     const post = text.slice(start);
     const field = (name) => {
       const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp - name is escaped
       const match = post.match(new RegExp(`"${escaped}":"((?:[^"\\\\]|\\\\.)*)"`));
       try { return match ? JSON.parse(`"${match[1]}"`) : ''; } catch { return ''; }
     };
