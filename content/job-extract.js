@@ -243,6 +243,7 @@ function cleanJobTitle(title, company = '') {
     .replace(/^(?:(?:my |job )?application\s*(?:for\b|[-–—:|])|apply(?: now)? for\b)\s*/i, '');
   if (company) {
     const escaped = company.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp - company is escaped
     text = text.replace(new RegExp(`\\s+(?:@|at|[-–—|])\\s+${escaped}$`, 'i'), '');
   }
   return text.trim();

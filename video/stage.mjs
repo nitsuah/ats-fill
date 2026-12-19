@@ -95,6 +95,7 @@ export function sceneFrame({ chapter, chapterCount, chapterTitle, beats }) {
     const dots = beats.map((_, j) => `<i class="${j <= i ? 'on' : ''}"></i>`).join('');
     return `<div class="cap" id="cap-${i}"><div class="mono">Step ${i + 1} of ${beats.length}</div><h2>${esc(b.title)}</h2><p>${esc(b.body)}</p><div class="steps">${dots}</div></div>`;
   }).join('');
+// nosemgrep: javascript.express.security.injection.raw-html-format.raw-html-format - all user data escaped via esc()
   return page(`
 .window{position:absolute;left:72px;top:138px;width:1236px;border-radius:16px;overflow:hidden;background:#fffdf8;border:1px solid #c7baa2;box-shadow:8px 8px 0 #ded4c2,0 30px 70px -24px rgba(27,33,48,.35)}
 .chrome{height:44px;display:flex;align-items:center;gap:9px;padding:0 18px;background:#efe8db;border-bottom:1px solid #ded4c2}
