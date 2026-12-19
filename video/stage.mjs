@@ -93,6 +93,7 @@ export function sceneFrame({ chapter, chapterCount, chapterTitle, beats }) {
   const urls = beats.map((b, i) => `<span id="url-${i}">${esc(b.url)}</span>`).join('');
   const caps = beats.map((b, i) => {
     const dots = beats.map((_, j) => `<i class="${j <= i ? 'on' : ''}"></i>`).join('');
+    // nosemgrep: javascript.express.security.injection.raw-html-format.raw-html-format - all user data escaped via esc()
     return `<div class="cap" id="cap-${i}"><div class="mono">Step ${i + 1} of ${beats.length}</div><h2>${esc(b.title)}</h2><p>${esc(b.body)}</p><div class="steps">${dots}</div></div>`;
   }).join('');
   return page(`
