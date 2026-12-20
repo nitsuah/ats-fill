@@ -75,11 +75,13 @@ function send(msg, sender) {
   });
 }
 
-test('background state helper still reads stored credentials', async () => {
+test('background state helper no longer reads stored credentials', async () => {
   seed();
   const state = await getState();
-  assert.equal(state.settings.gemini_api_key, CREDENTIALS.gemini_api_key);
-  assert.equal(state.hasApiKey, true);
+  assert.ok(!state.hasApiKey, 'API key should not be present in state');
+  assert.ok(!state.settings.gemini_api_key, 'settings should not contain gemini_api_key');
+  assert.ok(!state.settings.linkedin_client_secret, 'settings should not contain linkedin_client_secret');
+  assert.ok(!state.settings.google_client_secret, 'settings should not contain google_client_secret');
 });
 
 test('GET_STATE from a content script is refused and returns no settings', async () => {
