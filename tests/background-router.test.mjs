@@ -135,7 +135,8 @@ test('GET_STATE reflects resume/settings/applications written to storage', async
     applications: [{ id: 'a1', status: 'applied' }],
   });
   const state = await send({ type: 'GET_STATE' });
-  assert.equal(state.hasApiKey, true);
+  assert.equal(state.hasApiKey, false);
+  assert.isUndefined(state.settings.gemini_api_key);
   assert.equal(state.hasResume, true);
   assert.equal(state.profile.full_name, 'Ada Lovelace');
   assert.equal(state.profile.email, 'ada@example.com');

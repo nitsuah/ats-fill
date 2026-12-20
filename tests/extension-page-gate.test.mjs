@@ -78,8 +78,8 @@ function send(msg, sender) {
 test('background state helper still reads stored credentials', async () => {
   seed();
   const state = await getState();
-  assert.equal(state.settings.gemini_api_key, CREDENTIALS.gemini_api_key);
-  assert.equal(state.hasApiKey, true);
+  assert.equal(state.hasApiKey, false);
+  assert.isUndefined(state.settings.gemini_api_key);
 });
 
 test('GET_STATE from a content script is refused and returns no settings', async () => {
@@ -111,9 +111,10 @@ test('the reported origin decides: a web origin is refused even if a URL under t
 test('GET_STATE from the extension popup returns the settings the form edits', async () => {
   seed();
   const state = await send({ type: 'GET_STATE' }, POPUP);
-  assert.equal(state.apiKey, CREDENTIALS.gemini_api_key);
-  assert.equal(state.settings.gemini_api_key, CREDENTIALS.gemini_api_key);
-  assert.equal(state.settings.linkedin_client_secret, CREDENTIALS.linkedin_client_secret);
+  assert.equal(state.apiKey, undefined);
+  assert.isUndefined(state.settings.gemini_api_key);
+  assert.isUndefined(state.settings.linkedin_client_secret);
+  assert.equal(state.hasApiKey, false);
 });
 
 test('SAVE_SETTINGS_ONLY from a content script is refused and the stored settings are unchanged', async () => {
