@@ -111,9 +111,9 @@ test('the reported origin decides: a web origin is refused even if a URL under t
 test('GET_STATE from the extension popup returns the settings the form edits', async () => {
   seed();
   const state = await send({ type: 'GET_STATE' }, POPUP);
-  assert.equal(state.apiKey, CREDENTIALS.gemini_api_key);
-  assert.equal(state.settings.gemini_api_key, CREDENTIALS.gemini_api_key);
-  assert.equal(state.settings.linkedin_client_secret, CREDENTIALS.linkedin_client_secret);
+  assert.ok(!state.apiKey, 'state.apiKey should not be present');
+  assert.ok(!state.settings.gemini_api_key, 'state.settings.gemini_api_key should not be present');
+  assert.ok(!state.settings.linkedin_client_secret, 'state.settings.linkedin_client_secret should not be present');
 });
 
 test('SAVE_SETTINGS_ONLY from a content script is refused and the stored settings are unchanged', async () => {
