@@ -42,7 +42,12 @@ export { readSettingsForm };
 export function applyStateToSetupForm(state = {}) {
   const set = (id, val) => { const el = $(id); if (el) el.value = val; };
 
-  set('api-key-input', state.apiKey || '');
+  set('api-key-input', '');
+    const apiKeyEl = $('api-key-input');
+    if (apiKeyEl) {
+      apiKeyEl.dataset.hasSaved = state.hasApiKey ? 'true' : 'false';
+      if (state.hasApiKey) apiKeyEl.placeholder = 'Saved. Type a new key to replace it.';
+    }
 
   const modelSelect = $('gemini-model');
   if (modelSelect) {

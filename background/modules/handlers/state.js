@@ -29,7 +29,7 @@ export async function getState() {
   const ignoredLearnedDefaults = sanitizeIgnoredLearnedDefaultsMap(data.ignoredLearnedDefaults || {});
   const learnedDefaults = sanitizeLearnedDefaultsMap(data.learnedDefaults || {}, ignoredLearnedDefaults);
   const trimmedLearnedDefaults = trimLearnedDefaultsMap(learnedDefaults);
-  const trimmedIgnoredDefaults = trimIgnoredLearnedDefaultsMap(ignoredLearnedDefaults);
+  const trimmedIgnoredDefaults = trimIgnoredDefaultsMap(ignoredLearnedDefaults);
   if (
     Object.keys(trimmedLearnedDefaults).length !== Object.keys(data.learnedDefaults || {}).length ||
     Object.keys(trimmedIgnoredDefaults).length !== Object.keys(data.ignoredLearnedDefaults || {}).length
@@ -55,8 +55,15 @@ export async function getState() {
     // Not a tab context (e.g. options page) — ignore
   }
 
-  const profile = getProfileFromResume(resume.structured, settings);
-  const resumeAttachment = getResumeAttachmentSummary(resume);
+  // const profile = getProfileFromResume(resume.structured, settings); // removed duplicate
+  // Resume attachment computed later
+
+  function publicSettings(settings) {
+    const { gemini_api_key: _omitted, ...rest } = settings || {};
+    return rest;
+  }
+
+  const profile = getProfileFromResume(resume.structured, publicSettings(settings));
 
   return {
     hasApiKey: !!settings.gemini_api_key,

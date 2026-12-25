@@ -311,7 +311,7 @@ export async function handleSaveAiSettings() {
     });
     if (!resp?.success) throw new Error(resp?.error || 'Failed to save settings.');
     // A deliberate Save is the moment each now-configured card collapses.
-    syncSettingsCardsFromState(settings, !!settings.gemini_api_key);
+    syncSettingsCardsFromState(settings, !!settings.gemini_api_key || $('api-key-input')?.dataset.hasSaved === 'true');
     setStatus('ai-status', '✅ Settings saved!', 'success');
   } catch (err) {
     setStatus('ai-status', '❌ ' + (err.message || 'Failed to save settings.'), 'error');
