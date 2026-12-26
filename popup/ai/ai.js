@@ -11,7 +11,7 @@ import { OAUTH_SECRET_FIELDS, whenSecretsLoaded, secretValueToSave } from '../ux
 /** Read only the settings fields that live on the AI panel. */
 async function readAiSettings() {
   const settings = {
-    gemini_api_key: $('api-key-input')?.value.trim() || '',
+    ...($('api-key-input')?.value.trim() ? { gemini_api_key: $('api-key-input').value.trim() } : {}),
     gemini_model: $('gemini-model')?.value || 'auto',
     adzuna_app_id: $('adzuna-app-id')?.value.trim() || '',
     adzuna_app_key: $('adzuna-app-key')?.value.trim() || '',
@@ -311,7 +311,7 @@ export async function handleSaveAiSettings() {
     });
     if (!resp?.success) throw new Error(resp?.error || 'Failed to save settings.');
     // A deliberate Save is the moment each now-configured card collapses.
-    syncSettingsCardsFromState(settings, !!settings.gemini_api_key);
+    syncSettingsCardsFromState(settings, !!settings.gemini_api_key || $('api-key-input')?.dataset.hasSaved === 'true');
     setStatus('ai-status', '✅ Settings saved!', 'success');
   } catch (err) {
     setStatus('ai-status', '❌ ' + (err.message || 'Failed to save settings.'), 'error');
