@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-- Setup: the popup state no longer includes the saved Gemini API key; the key field stays blank and saving without typing a key keeps the stored one.
+- Setup: the popup state no longer includes the saved Gemini API key or the LinkedIn and Google client secrets, only whether each is saved. The fields stay blank, saving without typing keeps the stored values, and a new "Remove saved" button clears one.
 
 - CI: the code scan skips the landing page's canonical link, which loads nothing.
 

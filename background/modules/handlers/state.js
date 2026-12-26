@@ -9,10 +9,37 @@ import {
   getResumeAttachmentSummary,
   getProfileCompleteness,
 } from '../helpers.js';
+import { encryptSecret } from '../../../lib/secret-box.js';
 
+const OAUTH_SECRET_SETTINGS = ['linkedin_client_secret', 'google_client_secret'];
+
+/** Settings without the credentials; callers get presence flags instead. */
 function publicSettings(settings) {
-  const { gemini_api_key: _omitted, ...rest } = settings || {};
+  const {
+    gemini_api_key: _key,
+    linkedin_client_secret: _linkedin,
+    google_client_secret: _google,
+    ...rest
+  } = settings;
   return rest;
+}
+
+/** Encrypt OAuth secrets that an older version stored as plain text. */
+async function encryptLegacySecrets(settings) {
+  const legacy = OAUTH_SECRET_SETTINGS.filter((field) => typeof settings[field] === 'string' && settings[field]);
+  if (!legacy.length) return;
+  try {
+    const encrypted = {};
+    for (const field of legacy) encrypted[field] = await encryptSecret(settings[field]);
+    // Re-read so a save made while encrypting is not overwritten.
+    const latest = (await chrome.storage.local.get('settings')).settings || {};
+    for (const field of legacy) {
+      if (latest[field] !== settings[field]) delete encrypted[field];
+    }
+    await chrome.storage.local.set({ settings: { ...latest, ...encrypted } });
+  } catch {
+    // Encryption unavailable: the stored value stays usable as it is.
+  }
 }
 
 /** @returns {Promise<object>} */
@@ -28,6 +55,7 @@ export async function getState() {
     'ignoredLearnedDefaults',
   ]);
   const settings = data.settings || {};
+  await encryptLegacySecrets(settings);
   const resume = data.resume || {};
   const applications = data.applications || [];
   const lastAnswers = data.lastAnswers || null;
@@ -65,6 +93,8 @@ export async function getState() {
 
   return {
     hasApiKey: !!settings.gemini_api_key,
+    hasLinkedinClientSecret: !!settings.linkedin_client_secret,
+    hasGoogleClientSecret: !!settings.google_client_secret,
     hasResume: !!resume.structured,
     geminiModel: settings.gemini_model || null,
     resumeName: resumeAttachment?.name || resume.structured?.name || null,

@@ -114,7 +114,8 @@ test('GET_STATE from the extension popup returns the settings the form edits', a
   assert.equal('apiKey' in state, false);
   assert.equal('gemini_api_key' in state.settings, false);
   assert.equal(state.hasApiKey, true);
-  assert.equal(state.settings.linkedin_client_secret, CREDENTIALS.linkedin_client_secret);
+  assert.equal('linkedin_client_secret' in state.settings, false);
+  assert.equal(state.hasLinkedinClientSecret, true);
 });
 
 test('SAVE_SETTINGS_ONLY from a content script is refused and the stored settings are unchanged', async () => {
