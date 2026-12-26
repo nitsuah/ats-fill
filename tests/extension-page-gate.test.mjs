@@ -78,7 +78,7 @@ function send(msg, sender) {
 test('background state helper still reads stored credentials', async () => {
   seed();
   const state = await getState();
-  assert.equal(state.settings.gemini_api_key, CREDENTIALS.gemini_api_key);
+  assert.equal('gemini_api_key' in state.settings, false);
   assert.equal(state.hasApiKey, true);
 });
 
@@ -111,8 +111,9 @@ test('the reported origin decides: a web origin is refused even if a URL under t
 test('GET_STATE from the extension popup returns the settings the form edits', async () => {
   seed();
   const state = await send({ type: 'GET_STATE' }, POPUP);
-  assert.equal(state.apiKey, CREDENTIALS.gemini_api_key);
-  assert.equal(state.settings.gemini_api_key, CREDENTIALS.gemini_api_key);
+  assert.equal('apiKey' in state, false);
+  assert.equal('gemini_api_key' in state.settings, false);
+  assert.equal(state.hasApiKey, true);
   assert.equal(state.settings.linkedin_client_secret, CREDENTIALS.linkedin_client_secret);
 });
 
