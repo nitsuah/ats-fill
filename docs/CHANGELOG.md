@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Setup: the popup state no longer includes the saved Gemini API key; the key field stays blank and saving without typing a key keeps the stored one.
+
 - CI: the code scan skips the landing page's canonical link, which loads nothing.
 
 - CI: bump the Playwright image pin to v1.66.1 to match the lockfile so the journeys and crawl workflows can find their browsers.

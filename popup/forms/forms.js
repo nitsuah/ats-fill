@@ -62,7 +62,7 @@ export function readSettingsForm() {
     : null;
 
   return {
-    gemini_api_key: $('api-key-input')?.value.trim() || '',
+    ...($('api-key-input')?.value.trim() ? { gemini_api_key: $('api-key-input').value.trim() } : {}),
     gemini_model: $('gemini-model')?.value || 'auto',
     preferred_salary_min: Number($('salary-min')?.value) || null,
     preferred_salary_max: Number($('salary-max')?.value) || null,
