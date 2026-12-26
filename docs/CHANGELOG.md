@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- CI: the code scan skips the landing page's canonical link, which loads nothing.
+
 - CI: bump the Playwright image pin to v1.66.1 to match the lockfile so the journeys and crawl workflows can find their browsers.
  - Security: SAST workflow passes on main — added nosemgrep comments for three false positives: ReDoS in content/job-extract.js (company escaped), missing-integrity on site/privacy.html canonical link, raw-html-format in video/stage.mjs (all user data escaped via esc()) (#390)
 
