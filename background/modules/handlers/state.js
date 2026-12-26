@@ -9,6 +9,7 @@ import {
   getResumeAttachmentSummary,
   getProfileCompleteness,
 } from '../helpers.js';
+import { withSettingsLock } from '../settings-lock.js';
 import { encryptSecret } from '../../../lib/secret-box.js';
 
 const OAUTH_SECRET_SETTINGS = ['linkedin_client_secret', 'google_client_secret'];
@@ -26,17 +27,17 @@ function publicSettings(settings) {
 
 /** Encrypt OAuth secrets that an older version stored as plain text. */
 async function encryptLegacySecrets(settings) {
-  const legacy = OAUTH_SECRET_SETTINGS.filter((field) => typeof settings[field] === 'string' && settings[field]);
-  if (!legacy.length) return;
+  const isLegacy = (source, field) => typeof source[field] === 'string' && source[field] !== '';
+  if (!OAUTH_SECRET_SETTINGS.some((field) => isLegacy(settings, field))) return;
   try {
-    const encrypted = {};
-    for (const field of legacy) encrypted[field] = await encryptSecret(settings[field]);
-    // Re-read so a save made while encrypting is not overwritten.
-    const latest = (await chrome.storage.local.get('settings')).settings || {};
-    for (const field of legacy) {
-      if (latest[field] !== settings[field]) delete encrypted[field];
-    }
-    await chrome.storage.local.set({ settings: { ...latest, ...encrypted } });
+    await withSettingsLock(async () => {
+      const latest = (await chrome.storage.local.get('settings')).settings || {};
+      const encrypted = {};
+      for (const field of OAUTH_SECRET_SETTINGS) {
+        if (isLegacy(latest, field)) encrypted[field] = await encryptSecret(latest[field]);
+      }
+      await chrome.storage.local.set({ settings: { ...latest, ...encrypted } });
+    });
   } catch {
     // Encryption unavailable: the stored value stays usable as it is.
   }

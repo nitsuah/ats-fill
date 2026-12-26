@@ -154,7 +154,8 @@ async function saveSetupFlow({ requireResume = false } = {}) {
   // success — the profile was already persisted.
   try {
     const state = await sendMessage({ type: 'GET_STATE' });
-    applyStateToSetupForm(state || {});
+    // null means no answer: keep the form as it is.
+    if (state) applyStateToSetupForm(state);
   } catch {
     // Non-fatal: the save already succeeded.
   }

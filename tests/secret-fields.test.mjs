@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
-import { __setKeyStoreForTesting, decryptSecret, encryptSecret } from '../lib/secret-box.js';
+import { __resetForTesting, __setKeyStoreForTesting, decryptSecret, encryptSecret } from '../lib/secret-box.js';
 import { handleMessage } from '../background/message-router.js';
 
 const keys = new Map();
@@ -101,6 +101,23 @@ test('GET_STATE encrypts a plain-text secret left by an older version', async ()
   assert.equal(await decryptSecret(storage.settings.linkedin_client_secret), LINKEDIN);
 });
 
+test('a removal sent while a plain-text secret is being encrypted is not undone', async () => {
+  storage = { settings: { linkedin_client_secret: LINKEDIN } };
+  let release;
+  const gate = new Promise((r) => { release = r; });
+  __resetForTesting();
+  __setKeyStoreForTesting({ get: async (k) => { await gate; return keys.get(k); }, put: async (k, v) => keys.set(k, v) });
+
+  const reading = handleMessage({ type: 'GET_STATE' });
+  await new Promise((r) => setTimeout(r, 10));
+  const removing = handleMessage({ type: 'SAVE_SETTINGS_ONLY', payload: { settings: { linkedin_client_secret: '' } } });
+  await new Promise((r) => setTimeout(r, 10));
+  release();
+  await Promise.all([reading, removing]);
+
+  assert.equal(storage.settings.linkedin_client_secret, '');
+});
+
 for (const [name, save] of Object.entries(SAVES)) {
   test(`${name}: untouched fields keep the stored key and client secrets`, async () => {
     await loadForm();
@@ -121,6 +138,24 @@ for (const [name, save] of Object.entries(SAVES)) {
   });
 }
 
+test('Save settings keeps a value typed while the save is pending', async () => {
+  await loadForm();
+  $('api-key-input').value = 'first-value';
+  const saving = handleSaveAiSettings();
+  $('api-key-input').value = 'second-value';
+  await saving;
+  assert.equal($('api-key-input').value, 'second-value');
+});
+
+test('Save Profile keeps a typed Google client id and secret together', async () => {
+  await loadForm();
+  $('google-client-id').value = 'new-g-id';
+  $('google-client-secret').value = 'new-g-secret';
+  await handleSaveSetup();
+  assert.equal(storage.settings.google_client_id, 'new-g-id');
+  assert.equal(await decryptSecret(storage.settings.google_client_secret), 'new-g-secret');
+});
+
 test('the remove buttons clear only their own stored value', async () => {
   await loadForm();
   for (const [i, id] of INPUTS.entries()) {
@@ -130,6 +165,8 @@ test('the remove buttons clear only their own stored value', async () => {
     assert.equal(storage.settings[FIELDS[i]], '');
     assert.equal(removeButton(id).classList.contains('hidden'), true);
     assert.doesNotMatch($(id).placeholder, /^Saved/);
+    const badge = $(id).closest('details').querySelector('[data-config-badge]');
+    assert.equal(badge.classList.contains('hidden'), true);
     for (const later of FIELDS.slice(i + 1)) assert.ok(storage.settings[later], later);
   }
 });

@@ -76,6 +76,7 @@ export function readSettingsForm() {
     usajobs_email: $('usajobs-email')?.value.trim() || '',
     usajobs_api_key: $('usajobs-api-key')?.value.trim() || '',
     linkedin_client_id: $('linkedin-client-id')?.value.trim() || '',
+    google_client_id: $('google-client-id')?.value.trim() || '',
     privacy_consent: consentChecked,
     privacy_consent_at: consentAt,
   };

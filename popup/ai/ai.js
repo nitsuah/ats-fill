@@ -40,25 +40,41 @@ async function readAiSettings() {
 
 const SECRET_INPUTS = [['gemini_api_key', 'api-key-input'], ...OAUTH_SECRET_FIELDS];
 
-/** After a successful save: empty the typed credential inputs and show them as saved. */
-function noteSavedSecrets(settings) {
-  for (const [field, inputId] of SECRET_INPUTS) {
-    if (!settings[field]) continue;
+const SECRET_CARDS = {
+  'api-key-input': 'profile-api-section',
+  'linkedin-client-secret': 'linkedin-oauth-section',
+  'google-client-secret': 'google-oauth-section',
+};
+
+/** What the credential inputs hold now, taken before a save is sent. */
+function typedSecrets() {
+  return SECRET_INPUTS.map(([, inputId]) => $(inputId)?.value);
+}
+
+/**
+ * After a successful save: show the saved credentials as saved, and empty
+ * their inputs unless the user typed something else in the meantime.
+ */
+function noteSavedSecrets(settings, typed) {
+  SECRET_INPUTS.forEach(([field, inputId], i) => {
+    if (!settings[field]) return;
     const el = $(inputId);
-    if (el) el.value = '';
+    if (el && el.value === typed[i]) el.value = '';
     markSecretSaved(inputId, true);
-  }
+  });
 }
 
 /** Delete one stored credential, after the user confirms. */
 async function removeSavedSecret(field, inputId) {
   if (!confirm('Remove this saved value? You will need to enter it again to use it.')) return;
+  const typed = $(inputId)?.value;
   try {
     const resp = await sendMessage({ type: 'SAVE_SETTINGS_ONLY', payload: { settings: { [field]: '' } } });
     if (!resp?.success) throw new Error(resp?.error || 'Failed to remove the saved value.');
     const el = $(inputId);
-    if (el) el.value = '';
+    if (el && el.value === typed) el.value = '';
     markSecretSaved(inputId, false);
+    setCardBadgeOnly(SECRET_CARDS[inputId], false);
     setStatus('ai-status', '✅ Saved value removed.', 'success');
   } catch (err) {
     setStatus('ai-status', '❌ ' + (err?.message || 'Failed to remove the saved value.'), 'error');
@@ -285,9 +301,10 @@ async function connectLinkedIn() {
   try {
     // Persist the latest Client ID/Secret so the service worker can read them.
     setStatus('linkedin-status', '⏳ Saving credentials…');
+    const typed = typedSecrets();
     const settings = await readAiSettings();
     const saved = await sendMessage({ type: 'SAVE_SETTINGS_ONLY', payload: { settings } });
-    if (saved?.success) noteSavedSecrets(settings);
+    if (saved?.success) noteSavedSecrets(settings, typed);
 
     setStatus('linkedin-status', '⏳ Opening LinkedIn sign-in…');
     const resp = await sendMessage({ type: 'LINKEDIN_CONNECT' });
@@ -310,9 +327,10 @@ async function connectGoogle() {
   if (btn) btn.disabled = true;
   try {
     setStatus('google-status', '⏳ Saving credentials…');
+    const typed = typedSecrets();
     const settings = await readAiSettings();
     const saved = await sendMessage({ type: 'SAVE_SETTINGS_ONLY', payload: { settings } });
-    if (saved?.success) noteSavedSecrets(settings);
+    if (saved?.success) noteSavedSecrets(settings, typed);
 
     setStatus('google-status', '⏳ Opening Google sign-in…');
     const resp = await sendMessage({ type: 'GOOGLE_CONNECT' });
@@ -335,6 +353,7 @@ async function connectGoogle() {
  */
 export async function handleSaveAiSettings() {
   try {
+    const typed = typedSecrets();
     const settings = await readAiSettings();
     const resp = await sendMessage({
       type: 'SAVE_SETTINGS_ONLY',
@@ -342,7 +361,7 @@ export async function handleSaveAiSettings() {
     });
     if (!resp?.success) throw new Error(resp?.error || 'Failed to save settings.');
     // A deliberate Save is the moment each now-configured card collapses.
-    noteSavedSecrets(settings);
+    noteSavedSecrets(settings, typed);
     syncSettingsCardsFromState(settings, {
       apiKey: hasSavedSecret('api-key-input'),
       linkedinSecret: hasSavedSecret('linkedin-client-secret'),

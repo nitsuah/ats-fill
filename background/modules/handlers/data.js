@@ -3,6 +3,8 @@
  * Extracted from service-worker.js
  */
 
+import { withSettingsLock } from '../settings-lock.js';
+
 /** Removes transient session data (drafts, last answers/fill report) while keeping settings and history.
  * @returns {Promise<{success: true}>} */
 export async function handleClearTempData() {
@@ -18,7 +20,7 @@ export async function handleClearTempData() {
 /** Wipes all extension storage.
  * @returns {Promise<{success: true}>} */
 export async function handleResetAllData() {
-  await chrome.storage.local.clear();
+  await withSettingsLock(() => chrome.storage.local.clear());
   return { success: true };
 }
 
