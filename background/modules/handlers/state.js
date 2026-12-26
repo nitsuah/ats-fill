@@ -10,6 +10,11 @@ import {
   getProfileCompleteness,
 } from '../helpers.js';
 
+function publicSettings(settings) {
+  const { gemini_api_key: _omitted, ...rest } = settings || {};
+  return rest;
+}
+
 /** @returns {Promise<object>} */
 export async function getState() {
   const data = await chrome.storage.local.get([
@@ -61,11 +66,10 @@ export async function getState() {
   return {
     hasApiKey: !!settings.gemini_api_key,
     hasResume: !!resume.structured,
-    apiKey: settings.gemini_api_key,
     geminiModel: settings.gemini_model || null,
     resumeName: resumeAttachment?.name || resume.structured?.name || null,
     resumeAttachment,
-    settings,
+    settings: publicSettings(settings),
     privacyConsent: !!settings.privacy_consent,
     profile,
     profileCompleteness: getProfileCompleteness(profile),
