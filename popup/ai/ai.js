@@ -6,7 +6,12 @@ import { showScreen } from '../ux/navigation.js';
 import { setStatus } from '../ux/state.js';
 import { checkFeedUrl } from '../../lib/feed-hosts.js';
 import { encryptSecret } from '../../lib/secret-box.js';
-import { OAUTH_SECRET_FIELDS, whenSecretsLoaded, secretValueToSave } from '../ux/secret-fields.js';
+import {
+  OAUTH_SECRET_FIELDS,
+  markSecretSaved,
+  hasSavedSecret,
+  readTypedOauthSecrets,
+} from '../ux/secret-fields.js';
 
 /** Read only the settings fields that live on the AI panel. */
 async function readAiSettings() {
@@ -26,16 +31,54 @@ async function readAiSettings() {
     allow_local_network_feeds: $('allow-local-network-feeds')?.checked === true,
   };
 
-  // Encrypt OAuth client secrets before saving, once their load has finished.
-  // A cleared field saves '' (removes the secret); a field that never loaded is
-  // omitted so the stored secret is kept.
-  await whenSecretsLoaded();
-  for (const [field, inputId] of OAUTH_SECRET_FIELDS) {
-    const value = await secretValueToSave($(inputId), encryptSecret);
-    if (value !== undefined) settings[field] = value;
-  }
+  // OAuth client secrets are encrypted before saving. Untouched inputs are
+  // omitted, so the stored values are kept.
+  Object.assign(settings, await readTypedOauthSecrets(encryptSecret));
 
   return settings;
+}
+
+const SECRET_INPUTS = [['gemini_api_key', 'api-key-input'], ...OAUTH_SECRET_FIELDS];
+
+const SECRET_CARDS = {
+  'api-key-input': 'profile-api-section',
+  'linkedin-client-secret': 'linkedin-oauth-section',
+  'google-client-secret': 'google-oauth-section',
+};
+
+/** What the credential inputs hold now, taken before a save is sent. */
+function typedSecrets() {
+  return SECRET_INPUTS.map(([, inputId]) => $(inputId)?.value);
+}
+
+/**
+ * After a successful save: show the saved credentials as saved, and empty
+ * their inputs unless the user typed something else in the meantime.
+ */
+function noteSavedSecrets(settings, typed) {
+  SECRET_INPUTS.forEach(([field, inputId], i) => {
+    if (!settings[field]) return;
+    const el = $(inputId);
+    if (el && el.value === typed[i]) el.value = '';
+    markSecretSaved(inputId, true);
+  });
+}
+
+/** Delete one stored credential, after the user confirms. */
+async function removeSavedSecret(field, inputId) {
+  if (!confirm('Remove this saved value? You will need to enter it again to use it.')) return;
+  const typed = $(inputId)?.value;
+  try {
+    const resp = await sendMessage({ type: 'SAVE_SETTINGS_ONLY', payload: { settings: { [field]: '' } } });
+    if (!resp?.success) throw new Error(resp?.error || 'Failed to remove the saved value.');
+    const el = $(inputId);
+    if (el && el.value === typed) el.value = '';
+    markSecretSaved(inputId, false);
+    setCardBadgeOnly(SECRET_CARDS[inputId], false);
+    setStatus('ai-status', '✅ Saved value removed.', 'success');
+  } catch (err) {
+    setStatus('ai-status', '❌ ' + (err?.message || 'Failed to remove the saved value.'), 'error');
+  }
 }
 
 // ── Settings cards: collapse into a compact summary once configured ────────
@@ -73,11 +116,11 @@ function setCardBadgeOnly(id, configured) {
   document.getElementById(id)?.querySelector('[data-config-badge]')?.classList.toggle('hidden', !configured);
 }
 
-export function syncSettingsCardsFromState(settings = {}, hasApiKey = false) {
-  setCardConfigured('profile-api-section', !!hasApiKey);
+export function syncSettingsCardsFromState(settings = {}, saved = {}) {
+  setCardConfigured('profile-api-section', !!saved.apiKey);
   setCardConfigured('job-sources-section', isJobSourcesConfigured(settings));
-  setCardConfigured('linkedin-oauth-section', !!(settings.linkedin_client_id && settings.linkedin_client_secret));
-  setCardConfigured('google-oauth-section', !!(settings.google_client_id && settings.google_client_secret));
+  setCardConfigured('linkedin-oauth-section', !!(settings.linkedin_client_id && saved.linkedinSecret));
+  setCardConfigured('google-oauth-section', !!(settings.google_client_id && saved.googleSecret));
   setCardConfigured('custom-sources-section', Array.isArray(settings.custom_job_sources) && settings.custom_job_sources.length > 0);
 }
 
@@ -258,7 +301,10 @@ async function connectLinkedIn() {
   try {
     // Persist the latest Client ID/Secret so the service worker can read them.
     setStatus('linkedin-status', '⏳ Saving credentials…');
-    await sendMessage({ type: 'SAVE_SETTINGS_ONLY', payload: { settings: await readAiSettings() } });
+    const typed = typedSecrets();
+    const settings = await readAiSettings();
+    const saved = await sendMessage({ type: 'SAVE_SETTINGS_ONLY', payload: { settings } });
+    if (saved?.success) noteSavedSecrets(settings, typed);
 
     setStatus('linkedin-status', '⏳ Opening LinkedIn sign-in…');
     const resp = await sendMessage({ type: 'LINKEDIN_CONNECT' });
@@ -281,7 +327,10 @@ async function connectGoogle() {
   if (btn) btn.disabled = true;
   try {
     setStatus('google-status', '⏳ Saving credentials…');
-    await sendMessage({ type: 'SAVE_SETTINGS_ONLY', payload: { settings: await readAiSettings() } });
+    const typed = typedSecrets();
+    const settings = await readAiSettings();
+    const saved = await sendMessage({ type: 'SAVE_SETTINGS_ONLY', payload: { settings } });
+    if (saved?.success) noteSavedSecrets(settings, typed);
 
     setStatus('google-status', '⏳ Opening Google sign-in…');
     const resp = await sendMessage({ type: 'GOOGLE_CONNECT' });
@@ -304,6 +353,7 @@ async function connectGoogle() {
  */
 export async function handleSaveAiSettings() {
   try {
+    const typed = typedSecrets();
     const settings = await readAiSettings();
     const resp = await sendMessage({
       type: 'SAVE_SETTINGS_ONLY',
@@ -311,7 +361,12 @@ export async function handleSaveAiSettings() {
     });
     if (!resp?.success) throw new Error(resp?.error || 'Failed to save settings.');
     // A deliberate Save is the moment each now-configured card collapses.
-    syncSettingsCardsFromState(settings, !!settings.gemini_api_key || $('api-key-input')?.dataset.hasSaved === 'true');
+    noteSavedSecrets(settings, typed);
+    syncSettingsCardsFromState(settings, {
+      apiKey: hasSavedSecret('api-key-input'),
+      linkedinSecret: hasSavedSecret('linkedin-client-secret'),
+      googleSecret: hasSavedSecret('google-client-secret'),
+    });
     setStatus('ai-status', '✅ Settings saved!', 'success');
   } catch (err) {
     setStatus('ai-status', '❌ ' + (err.message || 'Failed to save settings.'), 'error');
@@ -394,6 +449,10 @@ export function initAiHandlers() {
   });
   $('connect-linkedin-btn')?.addEventListener('click', connectLinkedIn);
   $('connect-google-btn')?.addEventListener('click', connectGoogle);
+  for (const [field, inputId] of SECRET_INPUTS) {
+    document.querySelector(`[data-remove-secret="${inputId}"]`)
+      ?.addEventListener('click', () => removeSavedSecret(field, inputId));
+  }
 
   // Custom job sources — add via button, remove via event delegation on the list.
   $('add-custom-source-btn')?.addEventListener('click', addCustomJobSource);

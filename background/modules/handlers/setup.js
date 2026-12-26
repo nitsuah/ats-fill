@@ -10,21 +10,24 @@ import {
   getResumeAttachmentSummary,
   applyProfileOverrides,
 } from '../helpers.js';
+import { withSettingsLock } from '../settings-lock.js';
 
 /** @param {{ settings?: object }} payload */
 export async function handleSaveSettingsOnly({ settings } = {}) {
   if (!settings) throw new Error('No settings provided.');
-  const data = await chrome.storage.local.get('settings');
-  const existing = data.settings || {};
-  // Merge, preserving privacy_consent from the existing record so the AI panel
-  // (which doesn't render the consent checkbox) can't inadvertently clear it.
-  const next = {
-    ...existing,
-    ...settings,
-    privacy_consent: existing.privacy_consent === true,
-    privacy_consent_at: existing.privacy_consent_at || null,
-  };
-  await chrome.storage.local.set({ settings: next });
+  await withSettingsLock(async () => {
+    const data = await chrome.storage.local.get('settings');
+    const existing = data.settings || {};
+    // Merge, preserving privacy_consent from the existing record so the AI panel
+    // (which doesn't render the consent checkbox) can't inadvertently clear it.
+    const next = {
+      ...existing,
+      ...settings,
+      privacy_consent: existing.privacy_consent === true,
+      privacy_consent_at: existing.privacy_consent_at || null,
+    };
+    await chrome.storage.local.set({ settings: next });
+  });
   return { success: true };
 }
 
@@ -37,21 +40,24 @@ export async function handleSaveSetup({ resumeRaw, settings, profile = {}, resum
   // Merge over the stored settings so values this form does not carry
   // (custom job sources, the local-network feed setting) are kept. A field the
   // form sends empty still overwrites the stored value.
-  const nextSettings = {
-    ...(data.settings || {}),
-    ...(settings || {}),
-    privacy_consent: settings?.privacy_consent === true,
-    privacy_consent_at: settings?.privacy_consent
-      ? (settings?.privacy_consent_at || new Date().toISOString())
-      : null,
-  };
+  const nextSettings = await withSettingsLock(async () => {
+    const next = {
+      ...((await chrome.storage.local.get('settings')).settings || {}),
+      ...(settings || {}),
+      privacy_consent: settings?.privacy_consent === true,
+      privacy_consent_at: settings?.privacy_consent
+        ? (settings?.privacy_consent_at || new Date().toISOString())
+        : null,
+    };
 
-  if (!nextSettings.privacy_consent) {
-    throw new Error('Please review and accept the privacy note before saving your setup.');
-  }
+    if (!next.privacy_consent) {
+      throw new Error('Please review and accept the privacy note before saving your setup.');
+    }
 
-  // Save settings first
-  await chrome.storage.local.set({ settings: nextSettings });
+    // Save settings first
+    await chrome.storage.local.set({ settings: next });
+    return next;
+  });
 
   let structured = existingResume ? structureResume(existingResume) : null;
 

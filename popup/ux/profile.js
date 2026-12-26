@@ -4,7 +4,7 @@
 import { $, sendMessage, formatSavedTimestamp, getResumeAttachmentSourceLabel } from '../../lib/utils.js';
 import { setStatus, setResumeDropLabel } from './state.js';
 import { syncConsentGate } from './consent.js';
-import { OAUTH_SECRET_FIELDS, trackSecretLoad } from './secret-fields.js';
+import { markSecretSaved, readTypedOauthSecrets } from './secret-fields.js';
 import {
   readSettingsForm,
   readProfileForm,
@@ -16,22 +16,8 @@ import {
   syncDemoChips,
 } from '../forms/forms.js';
 import { renderCustomJobSourcesList, syncSettingsCardsFromState } from '../ai/ai.js';
-import { decryptSecret, encryptSecret } from '../../lib/secret-box.js';
+import { encryptSecret } from '../../lib/secret-box.js';
 
-
-/** Fill the OAuth secret inputs; migrate legacy plaintext values to the encrypted format. */
-async function loadOauthSecrets(settings, set) {
-  const migrated = {};
-  for (const [field, inputId] of OAUTH_SECRET_FIELDS) {
-    const stored = settings[field];
-    const plain = stored ? await decryptSecret(stored) : null;
-    set(inputId, plain || '');
-    if (typeof stored === 'string' && stored) migrated[field] = await encryptSecret(stored);
-  }
-  if (Object.keys(migrated).length) {
-    await sendMessage({ type: 'SAVE_SETTINGS_ONLY', payload: { settings: migrated } });
-  }
-}
 
 // Re-export for consumers
 export { readSettingsForm };
@@ -43,11 +29,11 @@ export function applyStateToSetupForm(state = {}) {
   const set = (id, val) => { const el = $(id); if (el) el.value = val; };
 
   set('api-key-input', '');
-  const apiKeyEl = $('api-key-input');
-  if (apiKeyEl) {
-    apiKeyEl.dataset.hasSaved = state.hasApiKey ? 'true' : 'false';
-    if (state.hasApiKey) apiKeyEl.placeholder = 'Saved. Type a new key to replace it.';
-  }
+  markSecretSaved('api-key-input', state.hasApiKey);
+  set('linkedin-client-secret', '');
+  markSecretSaved('linkedin-client-secret', state.hasLinkedinClientSecret);
+  set('google-client-secret', '');
+  markSecretSaved('google-client-secret', state.hasGoogleClientSecret);
 
   const modelSelect = $('gemini-model');
   if (modelSelect) {
@@ -76,32 +62,14 @@ export function applyStateToSetupForm(state = {}) {
   set('linkedin-client-id', settings.linkedin_client_id || '');
   set('google-client-id', settings.google_client_id || '');
 
-  // Secrets are stored encrypted; decrypting is async. Keep the two inputs
-  // disabled until it finishes so nothing is typed, saved or overwritten
-  // mid-load; saves and connects wait on trackSecretLoad (see ai.js).
-  const secretInputs = OAUTH_SECRET_FIELDS.map(([, id]) => $(id)).filter(Boolean);
-  for (const el of secretInputs) {
-    el.disabled = true;
-    el.dataset.loaded = 'false';
-  }
-  trackSecretLoad(
-    loadOauthSecrets(settings, set)
-      .then(() => {
-        for (const el of secretInputs) el.dataset.loaded = 'true';
-      })
-      .catch(() => {
-        // Left as "not loaded": saving keeps the stored values untouched.
-        set('linkedin-client-secret', '');
-        set('google-client-secret', '');
-      })
-      .finally(() => {
-        for (const el of secretInputs) el.disabled = false;
-      }),
-  );
   renderCustomJobSourcesList(settings.custom_job_sources || []);
   const allowLocalFeeds = $('allow-local-network-feeds');
   if (allowLocalFeeds) allowLocalFeeds.checked = settings.allow_local_network_feeds === true;
-  syncSettingsCardsFromState(settings, !!state.hasApiKey);
+  syncSettingsCardsFromState(settings, {
+    apiKey: state.hasApiKey,
+    linkedinSecret: state.hasLinkedinClientSecret,
+    googleSecret: state.hasGoogleClientSecret,
+  });
   const privacyConsent = $('privacy-consent');
   if (privacyConsent) {
     privacyConsent.checked = settings.privacy_consent === true;
@@ -127,6 +95,7 @@ export async function handleSaveSetup() {
   if (!settings.privacy_consent) {
     throw new Error('You must accept the privacy policy to save your profile.');
   }
+  Object.assign(settings, await readTypedOauthSecrets(encryptSecret));
 
   // Handle resume file if present
   const fileInput = $('resume-file');
@@ -185,7 +154,8 @@ async function saveSetupFlow({ requireResume = false } = {}) {
   // success — the profile was already persisted.
   try {
     const state = await sendMessage({ type: 'GET_STATE' });
-    applyStateToSetupForm(state || {});
+    // null means no answer: keep the form as it is.
+    if (state) applyStateToSetupForm(state);
   } catch {
     // Non-fatal: the save already succeeded.
   }

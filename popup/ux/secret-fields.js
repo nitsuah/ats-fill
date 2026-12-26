@@ -1,35 +1,36 @@
 // secret-fields.js
-// The OAuth client-secret inputs are filled asynchronously (decryption), so
-// saves and connects must wait for that load, and must tell a field that never
-// loaded apart from one the user deliberately cleared.
+// GET_STATE only says whether a credential is saved, so these inputs start
+// empty. An empty input means "leave the stored value alone"; clearing is a
+// separate, explicit remove action.
 
 export const OAUTH_SECRET_FIELDS = [
   ['linkedin_client_secret', 'linkedin-client-secret'],
   ['google_client_secret', 'google-client-secret'],
 ];
 
-let loading = Promise.resolve();
-
-/** Remember the in-flight secret load; never rejects. */
-export function trackSecretLoad(promise) {
-  loading = Promise.resolve(promise).catch(() => {});
-  return loading;
+/** Show whether a value is saved: placeholder, `data-has-saved` and the remove button. */
+export function markSecretSaved(inputId, saved) {
+  const el = document.getElementById(inputId);
+  if (!el) return;
+  el.dataset.defaultPlaceholder ??= el.placeholder;
+  el.dataset.hasSaved = saved ? 'true' : 'false';
+  el.placeholder = saved ? 'Saved. Type a new value to replace it.' : el.dataset.defaultPlaceholder;
+  document.querySelector(`[data-remove-secret="${inputId}"]`)?.classList.toggle('hidden', !saved);
 }
 
-/** Resolves once the current secret load has finished (or failed). */
-export function whenSecretsLoaded() {
-  return loading;
+export function hasSavedSecret(inputId) {
+  return document.getElementById(inputId)?.dataset.hasSaved === 'true';
 }
 
 /**
- * Value to save for one secret input: encrypted text when filled, '' when the
- * user cleared a loaded field, or undefined (leave the stored value alone) when
- * the field never loaded.
- * @param {HTMLInputElement | null} el
+ * OAuth secrets the user typed, encrypted. Untouched inputs are left out.
  * @param {(plain: string) => Promise<unknown>} encrypt
  */
-export async function secretValueToSave(el, encrypt) {
-  const value = el?.value.trim() || '';
-  if (value) return encrypt(value);
-  return el?.dataset.loaded === 'false' ? undefined : '';
+export async function readTypedOauthSecrets(encrypt) {
+  const typed = {};
+  for (const [field, inputId] of OAUTH_SECRET_FIELDS) {
+    const value = document.getElementById(inputId)?.value.trim();
+    if (value) typed[field] = await encrypt(value);
+  }
+  return typed;
 }
