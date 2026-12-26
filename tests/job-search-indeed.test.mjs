@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+
 import { normalizeIndeedJob, searchJobs } from '../lib/job-search.js';
 
 test('normalizeIndeedJob normalizes RSS item to standard shape', () => {
