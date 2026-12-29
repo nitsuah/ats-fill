@@ -72,6 +72,7 @@ ats-fill/
 │   ├── draft-persistence.js # Page drafts and learned answers
 │   ├── ats-detector.js    # ATS platform detection (direct + embedded)
 │   ├── form-filler.js     # DOM injection + field mapping
+│   ├── form-filler-fields.js # Field labels, matching and value setting
 │   ├── job-processor.js   # JD extraction from page
 │   ├── message-listener.js# Message handler wiring
 │   └── utils.js           # Shared content-script helpers
@@ -81,6 +82,7 @@ ats-fill/
 │   └── modules/handlers/  # Per-domain handler modules (answers, jobs, resume, oauth, …)
 ├── lib/
 │   ├── gemini.js          # Gemini API wrapper + model auto-select
+│   ├── gemini-json.js     # Parses Gemini's JSON replies
 │   ├── resume-parser.js   # Resume structuring
 │   ├── jd-parser.js       # JD extraction helpers
 │   ├── form-filler.js     # Shared form-fill logic (lib copy)
@@ -89,6 +91,7 @@ ats-fill/
 │   ├── oauth.js           # LinkedIn + Google OAuth / OIDC flows
 │   ├── tracker.js         # Application tracking storage
 │   └── utils.js           # Shared lib utilities
+│   ├── date-format.js     # Date formatting helpers
 ├── data/
 │   └── field-map.json     # Common field name → answer key mappings
 └── icons/                 # Extension icons
