@@ -88,6 +88,7 @@ ats-fill/
 │   ├── job-*.js           # Job board sources, normalizers and feed fetching
 │   ├── oauth.js           # LinkedIn + Google OAuth / OIDC flows
 │   ├── tracker.js         # Application tracking storage
+│   ├── tracker-app.js     # Application record CRUD, CSV import, filtering
 │   └── utils.js           # Shared lib utilities
 ├── data/
 │   └── field-map.json     # Common field name → answer key mappings
